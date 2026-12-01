@@ -282,7 +282,7 @@ document.body.insertBefore(nav,document.body.firstChild);
 var vd=document.createElement("div");vd.id="vdash";nav.after(vd);
 var drb=document.createElement("div");drb.id="drb";document.body.appendChild(drb);
 var dr=document.createElement("div");dr.id="dr";
-dr.innerHTML='<div class="who"><b id="drn"></b><span id="drr"></span></div><button data-m="new">+ New Witness</button><button data-m="dash">Dashboard</button><button data-m="trash">Trash</button><hr><button data-m="bx">Download Backups</button><button data-m="bi">Restore Backups</button><hr><button data-m="out">Logout</button>';
+dr.innerHTML='<div class="who"><b id="drn"></b><span id="drr"></span></div><button data-m="new">+ New Witness</button><button data-m="dash">Dashboard</button><button data-m="trash">Trash</button><button data-m="eng" id="dre" style="display:none">Engineers</button><hr><button data-m="bx">Download Backups</button><button data-m="bi">Restore Backups</button><hr><button data-m="out">Logout</button>';
 document.body.appendChild(dr);
 var toast=document.createElement("div");toast.id="toast";document.body.appendChild(toast);
 var tb=document.createElement("div");tb.id="tb";tb.innerHTML='<button class="s" id="tbb">&larr; Dashboard</button><button id="tbs">Save witness</button><span id="tbt"></span>';
@@ -357,9 +357,32 @@ else if(a==="d"){if(confirm("Move this witness to Trash?")){x.del=Date.now();per
 else if(a==="r"){delete x.del;persist();fill();say("Witness restored")}
 else if(a==="x"){if(confirm("Delete this witness forever? This cannot be undone.")){H.splice(+b.dataset.i,1);persist();fill();say("Deleted permanently")}}};
 window.scrollTo(0,0)}
+var ENG_OV={};try{ENG_OV=JSON.parse(localStorage.getItem("rdss_eng_ov")||"{}")}catch(e){}
+XD.eng.forEach(function(e){var o=ENG_OV[e.n];if(o){e.d=o.d;e.m=o.m;e.e=o.e}});
+function pwAll(){try{return JSON.parse(localStorage.getItem("rdss_pw")||"{}")}catch(e){return{}}}
+function pwSave(o){try{localStorage.setItem("rdss_pw",JSON.stringify(o))}catch(e){}}
+function selRefresh(){var l=$("lgu");if(l)l.innerHTML='<option value="">Select your name</option>'+XD.eng.map(function(e){return'<option value="'+esc(e.n)+'">'+esc(e.n)+'</option>'}).join("")}
+var engEdit=-1;
+function showEng(){if(!isO())return;leave();view="eng";wrap.style.display="none";setNav();var pw=pwAll();
+var rows=XD.eng.map(function(e,i){var c=H.filter(function(x){return x.o===e.n&&!x.del}).length,ps=pw[e.n]?"Set":"Not set",h="<tr><td>"+(i+1)+"</td><td>"+esc(e.n)+"</td>";
+if(i===engEdit)return h+'<td><input id="ed_d" value="'+esc(e.d)+'"></td><td><input id="ed_m" value="'+esc(e.m)+'"></td><td><input id="ed_e" value="'+esc(e.e)+'"></td><td>'+ps+"</td><td>"+c+'</td><td class="ac"><button data-a="sv" data-i="'+i+'">Save</button><button class="s" data-a="cx" data-i="'+i+'">Cancel</button></td></tr>';
+return h+"<td>"+esx(e.d)+"</td><td>"+esx(e.m)+"</td><td>"+esx(e.e)+"</td><td>"+ps+"</td><td>"+c+'</td><td class="ac"><button data-a="ed" data-i="'+i+'">Edit</button><button class="s" data-a="sp" data-i="'+i+'">Set password</button><button class="dg" data-a="rp" data-i="'+i+'">Reset password</button></td></tr>'}).join("");
+vd.innerHTML='<h2 class="t">Engineers</h2><p class="sub">View and edit engineer details and passwords (owner only). Passwords are stored as one-way codes, so they cannot be displayed. Use Set password or Reset password instead.</p><div class="box"><div class="tw"><table><thead><tr><th>#</th><th>Name</th><th>Designation</th><th>Mobile</th><th>E-mail</th><th>Password</th><th>Witnesses</th><th>Actions</th></tr></thead><tbody id="engb">'+rows+'</tbody></table></div></div><div class="box" style="margin-top:14px"><b>Add engineer</b><div class="tool" style="margin-top:8px"><input id="an" placeholder="Full name"><input id="ad" placeholder="Designation"><input id="am" placeholder="Mobile"><input id="ae" placeholder="E-mail"><button id="aa">Add engineer</button></div></div>';
+vd.style.display="block";
+$("engb").onclick=function(ev){var b=ev.target.closest("button");if(!b)return;var a=b.dataset.a,i=+b.dataset.i,e=XD.eng[i];
+if(a==="ed"){engEdit=i;showEng()}else if(a==="cx"){engEdit=-1;showEng()}
+else if(a==="sv"){e.d=$("ed_d").value.trim();e.m=$("ed_m").value.trim();e.e=$("ed_e").value.trim();ENG_OV[e.n]={d:e.d,m:e.m,e:e.e};try{localStorage.setItem("rdss_eng_ov",JSON.stringify(ENG_OV))}catch(x){}engEdit=-1;say("Engineer details saved");showEng()}
+else if(a==="sp"){var p=prompt("Set a new password for "+e.n+" (minimum 6 characters):");if(p===null)return;if(p.length<6){alert("Password must be at least 6 characters.");return}var o=pwAll();o[e.n]=window.__sha("rdss|"+e.n+"|"+p);pwSave(o);say("Password set");showEng()}
+else if(a==="rp"){if(confirm("Reset password for "+e.n+"?\nThe engineer will be asked to create a new password at next login.")){var o2=pwAll();delete o2[e.n];pwSave(o2);say("Password reset");showEng()}}};
+$("aa").onclick=function(){var n=$("an").value.replace(/\s+/g," ").trim();if(!n){alert("Please enter the engineer's name.");return}
+if(n.toLowerCase()===OWNER.toLowerCase()||XD.eng.some(function(e){return e.n.toLowerCase()===n.toLowerCase()})){alert("This name already exists.");return}
+var ne={n:n,d:$("ad").value.trim(),m:$("am").value.trim(),e:$("ae").value.trim()};XD.eng.push(ne);
+try{var l=JSON.parse(localStorage.getItem("rdss_eng")||"[]");l.push(ne);localStorage.setItem("rdss_eng",JSON.stringify(l))}catch(x){}
+selRefresh();say("Engineer added");showEng()};
+window.scrollTo(0,0)}
 $("hb").onclick=function(){menu(true)};drb.onclick=function(){menu(false)};
 dr.onclick=function(e){var b=e.target.closest("button");if(!b)return;var m=b.dataset.m;menu(false);
-if(m==="new")newW();else if(m==="dash")showDash("w");else if(m==="trash")showDash("t");
+if(m==="new")newW();else if(m==="dash")showDash("w");else if(m==="trash")showDash("t");else if(m==="eng")showEng();
 else if(m==="bx")$("bx").click();else if(m==="bi")$("bi").click();
 else if(m==="out"){leave();RDSS_LOGOUT()}};
 $("nvd").onclick=function(){showDash("w")};$("tbb").onclick=function(){showDash("w")};$("tbs").onclick=saveW;$("sv2").onclick=saveW;
@@ -367,7 +390,7 @@ $("pr").onclick=function(){saveW();window.print()};
 $("form").addEventListener("input",function(){dirty=true});$("form").addEventListener("change",function(){dirty=true});
 $("cl").addEventListener("click",function(){dirty=true});
 $("bf").addEventListener("change",function(){[300,900,2000].forEach(function(t){setTimeout(function(){if(view==="dash"||view==="trash")fill()},t)})});
-window.APP={in:function(){nav.style.display="block";$("nvu").textContent=CU+(isO()?" (Owner)":"");$("drn").textContent=CU;$("drr").textContent=isO()?"Master Owner":((eng(CU)||{}).d||"Site Engineer");EDIT=null;dirty=false;view="";showDash("w")},
+window.APP={in:function(){nav.style.display="block";$("dre").style.display=isO()?"":"none";$("nvu").textContent=CU+(isO()?" (Owner)":"");$("drn").textContent=CU;$("drr").textContent=isO()?"Master Owner":((eng(CU)||{}).d||"Site Engineer");EDIT=null;dirty=false;view="";showDash("w")},
 out:function(){menu(false);nav.style.display="none";vd.style.display="none";wrap.style.display="none";EDIT=null;dirty=false;view=""}};
 wrap.style.display="none";if(CU)APP.in();
 })();

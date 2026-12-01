@@ -94,6 +94,89 @@ function dl(){var d=document.getElementById("dls");if(!d){d=document.createEleme
 d.innerHTML=Object.keys(LISTS).map(function(k){return'<datalist id="dl_'+k+'">'+LISTS[k].map(function(v){return'<option value="'+esc(v)+'">'}).join("")+'</datalist>'}).join("")}
 function ed(){var h="";Object.keys(LN).forEach(function(k){h+="<label>"+LN[k]+'</label><textarea rows="2" data-l="'+k+'">'+esc((LISTS[k]||[]).join("\n"))+"</textarea>"});
 var e=document.getElementById("lists");e.innerHTML=h;e.querySelectorAll("textarea").forEach(function(t){t.addEventListener("input",function(){LISTS[t.dataset.l]=t.value.split("\n").map(function(x){return x.trim()}).filter(Boolean);save();dl()})})}
+var XD={"cat": {"Transformers": ["250 KVA DTR", "100 KVA DTR", "63 KVA DTR", "25 KVA DTR"], "Cable": ["AB Cable (3x70 + 1x50 + 1x16 Sq.mm)", "AB Cable (3x50 + 1x35 Sq.mm)", "AB Cable (1x35 + 1x25 Sq.mm)", "AB Cable (1x70 + 1x70 Sq.mm)", "AB Cable (3x120 + 1x95 Sq.mm)", "AB Cable 3 Core (3x35 + 1x25 + 1x16 Sq.mm)", "AB Cable 3 Core (3x35 + 1x35 + 1x16 Sq.mm)", "AB Cable 3 Core (3x50 + 1x25 + 1x16 Sq.mm)", "AB Cable (3x120 + 1x70 + 1x16 Sq.mm)", "AB Cable 3 Core (3x95 + 1x70 + 1x16 Sq.mm)", "AB Cable 3 Core (3x95 + 1x50 + 1x16 Sq.mm)", "AB Cable (3x95 + 1x50 + 1x16 Sq.mm)", "AB Cable (3x50+1x35+1x16 Sq.mm)", "LT XLPE 1x50 Sq.mm", "LT XLPE 1x95 Sq.mm", "UG Cable HT 3 Core XLPE", "HT (11/22/33 kV) 3kV) 3 core XLPE Cable of various sizes", "HT UG Cable (3x300 sqmm Armoured)", "UG Cable (XLPE 3x185 Sq.mm)", "UG Cable (XLPE 3x185 Sq.mm) Armoured Cable", "HT UG (11 kV) XLPE (3x185 Sq.mm)", "HT UG Cable (XLPE 3x185 Sq.mm) Armoured"], "Conductor": ["ACSR Racoon Conductor", "AAAC/ACSR Racoon Conductor - 7 Wire", "AAAC Conductor - 7 Wire (Racoon)", "ACSR Rabbit Conductor", "11 KV ACSR Rabbit Conductor", "ACSR Rabbit Conductor - 50 sqmm", "ACSR Weasel Conductor", "ACSR Weasel Conductor - 7 Wire", "AAAC/ACSR Conductor - 7 Wire", "AAAC/ACSR Conductor - 7 Wire (Weasel)", "AAAC Conductor", "AAAC/ACSR Conductor", "AAAC Conductor 19 Wire - 120 Sq.mm", "AAAC Conductor 19 Wire", "ACSR Racoon Conductor - 7 Wire", "ACSR Dog Conductor (100 Sq.mm)", "ACSR Conductor - 7 Wire (Rabbit)", "A/59 ACS (Rabbit) Covered conductor - 7 Wire", "ACSR Conductor - Squirrel", "ACSR Conductor - 13 Wire", "ACSR Wolf Conductor (150 Sq.mm) - 37 Wire", "ACSR Rabbit Conductor - 7 Wire"], "Insulator": ["Insulator Disc (11/22/33 kV)", "Insulator Disc (11 kV) - 45 kN", "Insulator Disc (11 kV) - 70 kN", "Insulator Disc (11 kV) - 90 kN", "Insulator Disc (11/22/33 kV) - 45 kN", "Insulator Disc (11/22/33 kV) - 70 kN", "Insulator Pin (11 kV) - 5 kN", "Insulator Pin (11 kV) - 10 kN", "Insulator Pin (33 kV)", "Insulator Post/Pin (11/22/33 kV)", "Insulator Shackle/Pin (0.4 kV)", "Insulator Shackle (0.4 kV)", "Insulator Pin (11 kV)", "Insulator Disc (11 kV)", "Insulator Disc (Polymer Tension Insulator 11 kV - 90 kN)", "Insulators - LT Pin", "Insulators - Pin (0.4 kV)", "Insulators - LT Pin (0.4 kV)"], "Pole": ["PSC Pole", "PCC Pole", "9 Mtr Long PCC Pole", "8 Mtr Long PCC Pole", "PSC Pole (9.75 Mtr.)", "PSC Pole (8.5 Mtr.)", "PSC Pole (7.5 Mtr.)", "STP Pole", "STP Pole (7.5 Mtr.)", "STP Pole (410 SP - 09)", "STP Pole (410 SP - 32)", "STP Pole (9 Mtr.)", "STP Pole (14.5 Mtr.)", "12 Mtr STP Pole SP-66", "STP Pole (12 Mtr.)", "STP Pole (SP-22) 8.5 Mtr.", "STP Pole (SP-22)", "STP Pole (SP-56)"]}, "discom": {"APDCL": {"tkc": ["M/s. ABCI Infrastructure Pvt Ltd", "M/s. Bhattachaar jee Construction", "M/s. Electrokings Project Private Limited", "M/s. Enn Aar Poles", "M/s. Everlite Engineering Industries", "M/s. Habi Infrastructure", "M/s. Habibar Rahman", "M/s. Hemen Deka", "M/s. Hemen Deka LLP", "M/s. Jayanta Khound", "M/s. JD Construction", "M/s. Krishtisikha Electrical Enterprise", "M/s. Lahon Banigjyik Enterprise", "M/s. Laser Power & Infra Private Limited", "M/s. Lumino Industries Limited", "M/s. Naruttam Changmai", "M/s. NK Power & Infrastructure Private Limited", "M/s. NS Electrical Construction", "M/s. OK Enterprise in JV with Habi Infrastructure", "M/s. OMBL Infra projects Pvt Ltd", "M/s. Premier Enterprises", "M/s. Purbanchal Synergies Private Limited", "M/s. RK Enterprise in JV with Dilip Kumar Saikia", "M/s. Sankalpa Associates", "M/s. Sri Gopikrishna Infrastructure Pvt Limited", "M/s. SRV Techno Engineering Private Limited", "M/s. Subansiri Trading Company", "M/s. UK Enterprise"], "dist": ["Bajali", "Bajali - Addl. Hhs", "Baksa", "Baksa - Addl. Hhs", "Barpeta", "Barpeta - Addl. Hhs", "Biswanath", "Biswanath - Addl. Hhs", "Bongaigaon", "Bongaigaon - Addl. Hhs", "Cachar", "Cachar - Addl Hhs", "Charaideo", "Charaideo - Addl. Hhs", "Chirang", "Chirang - Addl. Hhs", "Darrang", "Darrang - Addl Hhs", "Dhemaji", "Dhemaji - Addl. Hhs", "Dhubri", "Dhubri - Addl Hhs", "Dibrugarh", "Dibrugarh - Addl Hhs", "Dima Hasao", "Dima Hasao - Addl. Hhs", "Goalpara", "Goalpara - Addl Hhs", "Golaghat", "Golaghat - Addl. Hhs", "Hailakandi", "Hailakandi - Addl. Hhs", "Hojai", "Hojai - Addl. Hhs", "Jorhat", "Jorhat - Addl. Hhs", "Kamrup", "Kamrup Metro", "Kamrup Metro - Addl. Hhs", "Kamrup Rural - Addl. Hhs", "Karbi Anglong", "Karbi Anglong - Addl. Hhs", "Karimganj", "Karimganj - Addl. Hhs", "Kokrajhar", "Kokrajhar - Addl. Hhs", "Lakhimpur", "Lakhimpur - Addl. Hhs", "Majuli", "Majuli - Addl. Hhs", "Morigaon", "Morigaon - Addl. Hhs", "Nagaon", "Nagaon - Addl. Hhs", "Nalbari", "Nalbari - Addl. Hhs", "Sivasagar", "Sivasagar - Addl. Hhs", "Sonitpur", "Sonitpur - Addl. Hhs", "South Salamara - Addl. Hhs", "South Salmara Mancachar", "Tamulpur - Addl. Hhs", "Tinsukia", "Tinsukia - Addl. Hhs", "Udalguri", "Udalguri - Addl. Hhs", "West Karbi Anglong", "West Karbi Anglong - Addl. Hhs"]}, "WBSEDCL": {"tkc": ["M/s. Ankita Electricals", "M/s. Avisikta", "M/s. Bajel Projects Limited", "M/s. Cabcon India Limited", "M/s. Gargo Traders", "M/s. Jakson Ltd", "M/s. Jayshree Sales Agency", "M/s. JD Cables Pvt. Ltd.", "M/s. Kassa Industries", "M/s. KRYFS Power components Ltd", "M/s. Laser Power & Infra Private Limited", "M/s. Lumino Industries Limited", "M/s. Maa Manasa Vyapaar", "M/s. Polycab India Ltd", "M/s. RKS Engineer & Contractor", "M/s. Roys Cable Pvt Ltd", "M/s. Sengupta Enterprise", "M/s. Tarun Enterprises", "M/s. Tarun Enterprises JV", "M/s. Universal MEP Projects"], "dist": ["24 Paraganas North", "24 Paraganas South", "Alipurduar", "Bankura", "Bidhan Nagar", "Birbhum", "Coochbehar", "Darjeeling", "Dinajpur Dakshin", "Dinajpur Uttar", "Hooghly", "Howrah", "Jalpaiguri", "Malda", "Murshidabad", "Nadia", "Paschim Burdwan", "Paschim Medinipur", "Paschim Midnapur", "Purba Burdwan", "Purba Medinipur", "Purulia"]}, "ARUNACHAL PD": {"tkc": ["M/s. A.R. Enterprises", "M/s. Assam Electric Store", "M/s. Assam Electrical Store", "M/s. Cherom Trading Company", "M/s. D&G Construction", "M/s. E&K Enterprises", "M/s. Industrial System LLP", "M/s. Nirvana Enterprises", "M/s. P.N. Associates", "M/s. Reniya Enterprise", "M/s. Singhi Infrapower Projects Private Ltd.", "M/s. T & T Projects Limited", "M/s. Techno Power Enterprises Pvt. Ltd.", "M/s. Trans Arunachal Power System", "M/s. Win Power Indra Pvt. Ltd."], "dist": ["Anjaw", "Capital Complex", "Capital Complex - Da-Jgua", "Changlang", "Changlang - Addl. Hhs", "Dibang Valley", "East Siang", "East Kameng", "East Kameng - Addl. Hhs", "Kamle", "Kamle - Addl. Hhs", "Kra Daadi", "Kra Daadi - Addl Hhs", "Kurung Kumey", "Kurung Kumey - Addl. Hhs", "Kurung Kumey - VVP", "Leparada", "Lohit", "Longding", "Lower Dibang Valley", "Lower Dibang Valley - Addl. Hhs", "Lower Siang", "Lower Subansiri", "Namsai", "Pakke Kessang", "Pakke Kessang - Addl. Hhs", "Papum Pare", "Papum Pare - Addl. Hhs", "Shi Yomi", "Shi Yomi - Addl. Hhs", "Siang", "Tawang", "Tirap", "Upper Siang", "Upper Subansiri", "West Kameng", "West Siang", "West Siang - Addl. Hhs"]}}, "mat": ["250 KVA DTR", "100 KVA DTR", "63 KVA DTR", "25 KVA DTR", "AB Cable (3x70 + 1x50 + 1x16 Sq.mm)", "AB Cable (3x50 + 1x35 Sq.mm)", "AB Cable (1x35 + 1x25 Sq.mm)", "AB Cable (1x70 + 1x70 Sq.mm)", "AB Cable (3x120 + 1x95 Sq.mm)", "AB Cable 3 Core (3x35 + 1x25 + 1x16 Sq.mm)", "AB Cable 3 Core (3x35 + 1x35 + 1x16 Sq.mm)", "AB Cable 3 Core (3x50 + 1x25 + 1x16 Sq.mm)", "AB Cable (3x120 + 1x70 + 1x16 Sq.mm)", "AB Cable 3 Core (3x95 + 1x70 + 1x16 Sq.mm)", "AB Cable 3 Core (3x95 + 1x50 + 1x16 Sq.mm)", "AB Cable (3x95 + 1x50 + 1x16 Sq.mm)", "AB Cable (3x50+1x35+1x16 Sq.mm)", "LT XLPE 1x50 Sq.mm", "LT XLPE 1x95 Sq.mm", "UG Cable HT 3 Core XLPE", "HT (11/22/33 kV) 3kV) 3 core XLPE Cable of various sizes", "HT UG Cable (3x300 sqmm Armoured)", "UG Cable (XLPE 3x185 Sq.mm)", "UG Cable (XLPE 3x185 Sq.mm) Armoured Cable", "HT UG (11 kV) XLPE (3x185 Sq.mm)", "HT UG Cable (XLPE 3x185 Sq.mm) Armoured", "ACSR Racoon Conductor", "AAAC/ACSR Racoon Conductor - 7 Wire", "AAAC Conductor - 7 Wire (Racoon)", "ACSR Rabbit Conductor", "11 KV ACSR Rabbit Conductor", "ACSR Rabbit Conductor - 50 sqmm", "ACSR Weasel Conductor", "ACSR Weasel Conductor - 7 Wire", "AAAC/ACSR Conductor - 7 Wire", "AAAC/ACSR Conductor - 7 Wire (Weasel)", "AAAC Conductor", "AAAC/ACSR Conductor", "AAAC Conductor 19 Wire - 120 Sq.mm", "AAAC Conductor 19 Wire", "ACSR Racoon Conductor - 7 Wire", "ACSR Dog Conductor (100 Sq.mm)", "ACSR Conductor - 7 Wire (Rabbit)", "A/59 ACS (Rabbit) Covered conductor - 7 Wire", "ACSR Conductor - Squirrel", "ACSR Conductor - 13 Wire", "ACSR Wolf Conductor (150 Sq.mm) - 37 Wire", "ACSR Rabbit Conductor - 7 Wire", "Insulator Disc (11/22/33 kV)", "Insulator Disc (11 kV) - 45 kN", "Insulator Disc (11 kV) - 70 kN", "Insulator Disc (11 kV) - 90 kN", "Insulator Disc (11/22/33 kV) - 45 kN", "Insulator Disc (11/22/33 kV) - 70 kN", "Insulator Pin (11 kV) - 5 kN", "Insulator Pin (11 kV) - 10 kN", "Insulator Pin (33 kV)", "Insulator Post/Pin (11/22/33 kV)", "Insulator Shackle/Pin (0.4 kV)", "Insulator Shackle (0.4 kV)", "Insulator Pin (11 kV)", "Insulator Disc (11 kV)", "Insulator Disc (Polymer Tension Insulator 11 kV - 90 kN)", "Insulators - LT Pin", "Insulators - Pin (0.4 kV)", "Insulators - LT Pin (0.4 kV)", "PSC Pole", "PCC Pole", "9 Mtr Long PCC Pole", "8 Mtr Long PCC Pole", "PSC Pole (9.75 Mtr.)", "PSC Pole (8.5 Mtr.)", "PSC Pole (7.5 Mtr.)", "STP Pole", "STP Pole (7.5 Mtr.)", "STP Pole (410 SP - 09)", "STP Pole (410 SP - 32)", "STP Pole (9 Mtr.)", "STP Pole (14.5 Mtr.)", "12 Mtr STP Pole SP-66", "STP Pole (12 Mtr.)", "STP Pole (SP-22) 8.5 Mtr.", "STP Pole (SP-22)", "STP Pole (SP-56)"]};
+XD.eng=[{"n": "Er. Abhyuday Ashok", "d": "Field Engineer", "m": "7905137270", "e": "mercados.tpqma@gmail.com"}, {"n": "Er. Uddipta Patwary", "d": "Field Engineer", "m": "8486525016", "e": "mercados.tpqma@gmail.com"}, {"n": "Er. Bhargab Singha", "d": "Field Engineer", "m": "8011124159", "e": "mercados.tpqma@gmail.com"}, {"n": "Er. Jamal Ali", "d": "Team Leader", "m": "8822639502", "e": "mercados.tpqma@gmail.com"}, {"n": "Er. Pintu Dey", "d": "Field Engineer", "m": "9435702255", "e": "mercados.tpqma@gmail.com"}];
+(function(){
+var DN=Object.keys(XD.discom);
+function uniq(a){var s={};return a.filter(function(x){if(s[x])return false;s[x]=1;return true})}
+function pick(){var v=((S&&S.f2)||"").toUpperCase().replace(/\s+/g," ").trim(),k=null;
+if(v){DN.forEach(function(n){if(v===n||v.indexOf(n)>-1)k=n});if(!k&&(v.indexOf("DOP")>-1||v.indexOf("ARUNACHAL")>-1))k="ARUNACHAL PD"}return k}
+function sync(){var k=pick();
+LISTS.f2=DN.slice();LISTS.a_nm=uniq(XD.eng.map(function(e){return e.n}));LISTS.a_ds=uniq(XD.eng.map(function(e){return e.d}));LISTS.a_mb=uniq(XD.eng.map(function(e){return e.m}));LISTS.a_em=uniq(XD.eng.map(function(e){return e.e}));var mc=(S&&S.mcat)||"";LISTS.f8=(mc&&XD.cat[mc])?XD.cat[mc].slice():XD.mat.slice();
+LISTS.f4=k?XD.discom[k].dist.slice():uniq([].concat.apply([],DN.map(function(n){return XD.discom[n].dist})));
+LISTS.f5=k?XD.discom[k].tkc.slice():uniq([].concat.apply([],DN.map(function(n){return XD.discom[n].tkc})))}
+sync();
+var od=dl;dl=function(){sync();od()};
+document.addEventListener("input",function(e){var t=e.target;if(t&&t.dataset&&t.dataset.k==="f2")dl()});
+var ob=build;build=function(){ob.apply(this,arguments);
+var f8=document.querySelector('#form [data-k="f8"]');if(!f8)return;
+var lb=f8.previousElementSibling,w=document.createElement("div");
+w.innerHTML='<label>Material Category</label><select id="mcat"><option value="">All materials</option>'+Object.keys(XD.cat).map(function(c){return'<option value="'+esc(c)+'">'+esc(c)+'</option>'}).join("")+'</select>';
+while(w.firstChild)f8.parentNode.insertBefore(w.firstChild,lb);
+var sel=document.getElementById("mcat");sel.value=(S&&S.mcat)||"";
+sel.addEventListener("change",function(){S.mcat=sel.value;save();dl()});dl()};
+})();
+var CU=null,READY=false;
+(function(){
+function eng(n){for(var i=0;i<XD.eng.length;i++)if(XD.eng[i].n===n)return XD.eng[i];return null}
+function sha(s){var u=unescape(encodeURIComponent(s)),b=[],i;for(i=0;i<u.length;i++)b[i>>2]|=u.charCodeAt(i)<<(24-(i%4)*8);var l=u.length*8;b[l>>5]|=0x80<<(24-l%32);b[((l+64>>9)<<4)+15]=l;var K=[],H=[],p=2,n=0;function pr(x){for(var j=2;j*j<=x;j++)if(x%j==0)return 0;return 1}function fr(x){return(x-Math.floor(x))*4294967296|0}while(n<64){if(pr(p)){if(n<8)H[n]=fr(Math.pow(p,.5));K[n++]=fr(Math.pow(p,1/3))}p++}
+var W=[];for(var o=0;o<b.length;o+=16){var a=H.slice(0);for(i=0;i<64;i++){if(i<16)W[i]=b[o+i]|0;else{var x=W[i-15],y=W[i-2];W[i]=(W[i-16]+(((x>>>7)|(x<<25))^((x>>>18)|(x<<14))^(x>>>3))+W[i-7]+(((y>>>17)|(y<<15))^((y>>>19)|(y<<13))^(y>>>10)))|0}
+var t1=(a[7]+(((a[4]>>>6)|(a[4]<<26))^((a[4]>>>11)|(a[4]<<21))^((a[4]>>>25)|(a[4]<<7)))+((a[4]&a[5])^(~a[4]&a[6]))+K[i]+W[i])|0,t2=((((a[0]>>>2)|(a[0]<<30))^((a[0]>>>13)|(a[0]<<19))^((a[0]>>>22)|(a[0]<<10)))+((a[0]&a[1])^(a[0]&a[2])^(a[1]&a[2])))|0;a=[(t1+t2)|0,a[0],a[1],a[2],(a[3]+t1)|0,a[4],a[5],a[6]]}
+for(i=0;i<8;i++)H[i]=(H[i]+a[i])|0}
+return H.map(function(v){return("00000000"+(v>>>0).toString(16)).slice(-8)}).join("")}
+window.__sha=sha;
+function pws(){try{return JSON.parse(localStorage.getItem("rdss_pw")||"{}")}catch(e){return{}}}
+function hp(n,p){return sha("rdss|"+n+"|"+p)}
+function setpw(n,p){var o=pws();o[n]=hp(n,p);try{localStorage.setItem("rdss_pw",JSON.stringify(o))}catch(e){}}
+var ST=document.createElement("style");
+ST.textContent="#lg{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}#lg .bx{background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:22px;width:360px;max-width:100%}#lg .logo{width:44px;height:44px;border-radius:10px;background:var(--ac);color:#fff;font:700 24px/44px system-ui;text-align:center;margin:0 0 12px}#lg h1{font-size:20px;margin:0 0 4px}#lg p{margin:0 0 10px;color:var(--mu);font-size:12px}#lg .er{color:#b91c1c;font-size:12px;min-height:16px;margin-top:6px}#lg .ok{color:#15803d}#lg a{color:var(--ac);font-size:12px;cursor:pointer;text-decoration:underline;display:inline-block;margin-top:10px}#ub{display:none!important;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);font-size:12px}#ub button{padding:5px 10px;font-size:12px}@media print{#lg,#ub{display:none!important}}";
+document.head.appendChild(ST);
+var ov=document.createElement("div");ov.id="lg";
+ov.innerHTML='<div class="bx"><div class="logo">R</div><h1>RDSS Witness Portal</h1><p id="lgt">Site engineer sign in</p><label>Engineer name</label><select id="lgu"><option value="">Select your name</option>'+XD.eng.map(function(e){return'<option value="'+esc(e.n)+'">'+esc(e.n)+'</option>'}).join("")+'</select><div id="r_m"><label>Registered mobile number</label><input type="tel" id="lgm" autocomplete="off"></div><div id="r_p"><label>Password</label><input type="password" id="lgp" autocomplete="current-password"></div><div id="r_n"><label>New password (minimum 6 characters)</label><input type="password" id="lgn" autocomplete="new-password"><label>Confirm new password</label><input type="password" id="lgc" autocomplete="new-password"></div><div class="er" id="lge"></div><div class="btns"><button id="lgb">Login</button></div><a id="lgf">Forgot password?</a><a id="lgk">Back to login</a></div>';
+document.body.appendChild(ov);
+var ub=document.createElement("div");ub.id="ub";ub.innerHTML='<span></span><button class="s" id="lgo">Logout</button>';
+var fm=document.getElementById("form");fm.parentNode.insertBefore(ub,fm);
+function $(i){return document.getElementById(i)}
+var mode="login";
+function msg(t,ok){var e=$("lge");e.textContent=t||"";e.className="er"+(ok?" ok":"")}
+function show(m,keep){mode=m;
+$("r_p").style.display=m==="login"?"":"none";
+$("r_n").style.display=(m==="create"||m==="forgot")?"":"none";
+$("r_m").style.display=m==="forgot"?"":"none";
+$("lgf").style.display=m==="login"?"":"none";
+$("lgk").style.display=m==="forgot"?"":"none";
+$("lgb").textContent=m==="login"?"Login":m==="create"?"Create password & login":"Reset password & login";
+$("lgt").textContent=m==="create"?"First login: create your password.":m==="forgot"?"Verify your registered mobile number to set a new password.":"Site engineer sign in";
+["lgp","lgn","lgc","lgm"].forEach(function(i){$(i).value=""});if(!keep)msg("")}
+save=function(){if(!CU)return;try{localStorage.setItem("rdss_s_"+CU,JSON.stringify(S))}catch(e){}};
+function enter(n){CU=n;try{localStorage.setItem("rdss_user",n)}catch(e){}
+S={};try{S=JSON.parse(localStorage.getItem("rdss_s_"+n)||"{}")}catch(e){}
+var g=eng(n);if(g&&!S.anm){S.anm=g.n;S.ads=g.d;S.amb=g.m;S.aem=g.e}
+save();ub.firstChild.textContent=n+(g&&g.d?" ("+g.d+")":"");ov.style.display="none";show("login");
+if(READY){build();render()}if(window.APP)APP.in()}
+function newpw(n){var a=$("lgn").value,b=$("lgc").value;
+if(a.length<6){msg("Password must be at least 6 characters.");return false}
+if(a!==b){msg("The two passwords do not match.");return false}
+setpw(n,a);return true}
+function go(){var n=$("lgu").value,g=eng(n);
+if(!g){msg("Please select your name.");return}
+if(mode==="login"){if(pws()[n]!==hp(n,$("lgp").value)){msg("Incorrect password.");return}enter(n)}
+else if(mode==="create"){if(newpw(n))enter(n)}
+else{if($("lgm").value.replace(/\D/g,"")!==g.m){msg("This mobile number does not match the registered number.");return}if(newpw(n))enter(n)}}
+$("lgu").onchange=function(){var n=$("lgu").value;show(n&&!pws()[n]?"create":"login")};
+$("lgb").onclick=go;
+["lgp","lgn","lgc","lgm"].forEach(function(i){$(i).addEventListener("keydown",function(e){if(e.key==="Enter")go()})});
+$("lgf").onclick=function(){if(!$("lgu").value){msg("Select your name first.");return}show("forgot")};
+$("lgk").onclick=function(){show("login")};
+$("lgo").onclick=function(){CU=null;try{localStorage.removeItem("rdss_user")}catch(e){}
+S={};ov.style.display="flex";$("lgu").value="";show("login");build();render();if(window.APP)APP.out()};
+document.addEventListener("input",function(e){var t=e.target;if(!t||!t.dataset||t.dataset.k!=="anm")return;var g=eng(t.value);if(!g)return;
+S.ads=g.d;S.amb=g.m;S.aem=g.e;save();["ads","amb","aem"].forEach(function(k){var i=document.querySelector('#form [data-k="'+k+'"]');if(i)i.value=S[k]});render()});
+show("login");
+var u=null;try{u=localStorage.getItem("rdss_user")}catch(e){}
+if(u&&eng(u))enter(u);else{S={};ov.style.display="flex"}
+setTimeout(function(){READY=true},0);
+})();
 function save(){try{localStorage.setItem("rdss_s",JSON.stringify(S));localStorage.setItem("rdss_ls",JSON.stringify(LISTS))}catch(e){}}
 function render(){
 var r='<div class="hd"><div class="lg"><img src="'+LOGO1+'"></div><div><b>Revamped Distribution Sector Scheme (RDSS)</b><b style="font-size:13px">Witnessing Certificate While Sampling and Sealing of Material</b><i>(To be signed by the officials of REC-TPQMA, DISCOM, and Turnkey Contractor, If Manufacturer/Suppliers is present during the collection/sealing of sample, their sign also need to be obtained.)</i></div><div class="lg"><img src="'+LOGO2+'"></div></div>';
@@ -111,8 +194,8 @@ document.getElementById("cl").onclick=function(){if(confirm("Clear all fields an
 F.splice(F.findIndex(function(f){return f[0]=="f9"})+1,0,["f9d","Dispatch Instruction Date","date"]);
 var H=[];try{H=JSON.parse(localStorage.getItem("rdss_h")||"[]")}catch(e){}
 function ed(){}
-function saveH(){var t=new Date().toLocaleString()+" | Lot "+(S.f10||"-")+" | "+(S.f4||"-");H.unshift({t:t,d:JSON.parse(JSON.stringify(S))});H=H.slice(0,200);try{localStorage.setItem("rdss_h",JSON.stringify(H))}catch(e){}hist()}
-function hist(){var e=document.getElementById("hs");if(!e)return;var q=((document.getElementById("hq")||{}).value||"").toLowerCase(),o=[];H.forEach(function(x,i){var l=(x.d.ref||"-")+"-"+(x.d.f10||"-");if(l.toLowerCase().indexOf(q)>-1)o.push('<option value="'+i+'">'+esc(l)+'</option>')});e.innerHTML=o.length?o.join(""):"<option value=''>"+(H.length?"No match found":"No saved witness yet")+"</option>";var dh=document.getElementById("hl");if(!dh){dh=document.createElement("datalist");dh.id="hl";document.body.appendChild(dh)}var sn={};dh.innerHTML=H.map(function(x){var l=(x.d.ref||"-")+"-"+(x.d.f10||"-");if(sn[l])return"";sn[l]=1;return'<option value="'+esc(l)+'">'}).join("")}
+function saveH(){var t=new Date().toLocaleString()+" | Lot "+(S.f10||"-")+" | "+(S.f4||"-");H.unshift({t:t,o:CU,d:JSON.parse(JSON.stringify(S))});H=H.slice(0,2000);try{localStorage.setItem("rdss_h",JSON.stringify(H))}catch(e){}hist()}
+function hist(){var e=document.getElementById("hs");if(!e)return;var q=((document.getElementById("hq")||{}).value||"").toLowerCase(),o=[];H.forEach(function(x,i){if(x.o!==CU)return;var l=(x.d.ref||"-")+"-"+(x.d.f10||"-");if(l.toLowerCase().indexOf(q)>-1)o.push('<option value="'+i+'">'+esc(l)+'</option>')});e.innerHTML=o.length?o.join(""):"<option value=''>"+(H.some(function(x){return x.o===CU})?"No match found":"No saved witness yet")+"</option>";var dh=document.getElementById("hl");if(!dh){dh=document.createElement("datalist");dh.id="hl";document.body.appendChild(dh)}var sn={};dh.innerHTML=H.filter(function(x){return x.o===CU}).map(function(x){var l=(x.d.ref||"-")+"-"+(x.d.f10||"-");if(sn[l])return"";sn[l]=1;return'<option value="'+esc(l)+'">'}).join("")}
 function vis(){var g=document.querySelector('[data-grp="d"]');if(g)g.style.display=S.dpr==="Absent"?"none":""}
 function build(){
 var h='<h2>Restore previous data</h2><input id="hq" type="text" list="hl" placeholder="Search letter no. or lot no." autocomplete="off" style="margin-bottom:6px"><select id="hs" style="display:none"></select><div class="btns"><button class="s" id="hr">Restore selected</button><button class="s" id="hsv">Save this witness</button></div><div class="btns"><button class="s" id="bx">Download backup</button><button class="s" id="bi">Restore backup</button><input type="file" id="bf" accept=".json" hidden></div>';
@@ -130,16 +213,16 @@ document.querySelectorAll("#form [data-k]").forEach(function(el){var k=el.datase
 el.addEventListener("input",function(){S[k]=el.value;save();vis();render()});
 if(el.getAttribute("list")){el.addEventListener("focus",function(){el.dataset.p=el.value;el.value=""});el.addEventListener("blur",function(){if(!el.value)el.value=el.dataset.p||"";S[k]=el.value;save();render()})}});
 document.getElementById("hsv").onclick=saveH;
-document.getElementById("bx").onclick=async function(){var data=JSON.stringify({app:"rdss",saved:H,current:S}),fn="witness-backup-"+new Date().toISOString().slice(0,10)+".json";
+document.getElementById("bx").onclick=async function(){var data=JSON.stringify({app:"rdss",saved:H.filter(function(x){return x.o===CU}),current:S}),fn="witness-backup-"+new Date().toISOString().slice(0,10)+".json";
 var d=null;try{d=window.claude&&claude.use?await claude.use("downloads"):null}catch(e){}
 if(d){try{await d.save({filename:fn,data:data})}catch(e){}return}
 var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=fn;document.body.appendChild(a);a.click();a.remove()};
 document.getElementById("bi").onclick=function(){document.getElementById("bf").click()};
-document.getElementById("bf").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(j.app!=="rdss")throw 0;var seen={};H=(j.saved||[]).concat(H).filter(function(x){var k=JSON.stringify(x.d);if(seen[k])return false;seen[k]=1;return true}).slice(0,200);try{localStorage.setItem("rdss_h",JSON.stringify(H))}catch(x){}hist();alert("Backup restored: "+H.length+" saved witnesses.")}catch(x){alert("This is not a valid backup file.")}};r.readAsText(f);e.target.value=""};document.getElementById("hq").addEventListener("input",hist);
+document.getElementById("bf").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(j.app!=="rdss")throw 0;var seen={};H=(j.saved||[]).map(function(x){if(!x.o)x.o=CU;return x}).concat(H).filter(function(x){var k=JSON.stringify(x.d);if(seen[k])return false;seen[k]=1;return true}).slice(0,2000);try{localStorage.setItem("rdss_h",JSON.stringify(H))}catch(x){}hist();alert("Backup restored: "+H.filter(function(x){return x.o===CU}).length+" saved witnesses.")}catch(x){alert("This is not a valid backup file.")}};r.readAsText(f);e.target.value=""};document.getElementById("hq").addEventListener("input",hist);
 document.getElementById("hr").onclick=function(){var v=document.getElementById("hs").value,x=v===""?null:H[+v];if(x){S=JSON.parse(JSON.stringify(x.d));save();build();render()}};
 vis()}
 function seals(p){var v=[];if(S[p+"a"])v.push("MEMI"+S[p+"a"]);if(S[p+"b"])v.push("MEMI"+S[p+"b"]);if(S[p+"c"])v.push("MEMI PKG-4-"+S[p+"c"]);if(S[p+"d"])v.push(S[p+"d"]);return v}
-function setSeals(c,p){var v=seals(p),R=["i","ii","iii","iv"];c.textContent="";if(!v.length){c.textContent=S[p]||"";return}v.forEach(function(x,i){var d=document.createElement("div");d.textContent=R[i]+") "+x;c.appendChild(d)})}
+function setSeals(c,p){var v=seals(p);c.textContent=v.length?v.join(", "):(S[p]||"")}
 var oldRender=render;
 render=function(){oldRender();var t=document.querySelectorAll("#paper table"),a=t[0].rows,g=t[1].rows;
 a[8].cells[2].textContent=(S.f9||"")+(S.f9d?" Dated : "+fd(S.f9d):"");
@@ -150,13 +233,72 @@ if(!w){w=document.createElement("div");w.id="warn";w.textContent="Content is lon
 p.classList.remove("s9");if(p.scrollHeight>1126)p.classList.add("s9");w.style.display=p.scrollHeight>1126?"block":"none"};
 document.getElementById("pr").onclick=function(){saveH();window.print()};
 var SHEET_URL="";
-function sync(){if(!SHEET_URL)return;try{var o={"Saved at":new Date().toLocaleString()};
+function sync(){if(!SHEET_URL)return;try{var o={"Saved at":new Date().toLocaleString(),"Site Engineer":CU||""};
 F.forEach(function(f){var m=/^f(\d+)$/.exec(f[0]),v=S[f[0]]||"";if(f[2]=="date")v=fd(v);o[(m?m[1]+". ":/^f18/.test(f[0])?"18. First Sample Seal - ":/^f19/.test(f[0])?"19. Second Sample Seal - ":"")+f[1]]=v});
 o["Manufacturer present"]=S.dpr||"Present";
 COLS.forEach(function(c){ROWS.forEach(function(r){var v=S[c[0]+r[0]]||"";if(c[0]=="d"&&S.dpr==="Absent")v="";o[c[1]+" - "+r[1]]=v})});
 fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).catch(function(){})}catch(e){}}
 var oldSaveH=saveH;saveH=function(){oldSaveH();sync()};
 build();render();
+
+(function(){
+function $(i){return document.getElementById(i)}
+function eng(n){for(var i=0;i<XD.eng.length;i++)if(XD.eng[i].n===n)return XD.eng[i];return null}
+var wrap=document.querySelector(".wrap"),panel=document.querySelector(".panel"),EDIT=null,dirty=false,view="";
+var st=document.createElement("style");
+st.textContent="#nav{position:sticky;top:0;z-index:50;background:var(--panel);border-bottom:1px solid var(--bd);padding-top:env(safe-area-inset-top,0px);display:none}#nav .nb{display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}#nav .br{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin-right:6px}#nav .bg{width:28px;height:28px;border-radius:7px;background:var(--ac);color:#fff;text-align:center;font:700 16px/28px system-ui}#nav nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}#nav nav a{padding:7px 12px;border-radius:6px;cursor:pointer;color:var(--tx);font-weight:600;font-size:13px}#nav nav a.on{background:var(--bg);color:var(--ac)}#nav .nu{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mu)}#nav .nu button{padding:6px 12px;font-size:12px}"
++"#vdash{display:none;max-width:1150px;margin:0 auto;padding:18px 16px 40px}#vdash h2.t{font-size:20px;margin:0 0 2px}#vdash .sub{color:var(--mu);font-size:13px;margin:0 0 16px}#vdash .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}#vdash .card{background:var(--panel);border:1px solid var(--bd);border-radius:10px;padding:14px}#vdash .card b{display:block;font-size:24px;margin-top:2px}#vdash .card span{font-size:12px;color:var(--mu)}#vdash .card b.sm{font-size:14px;margin-top:8px}"
++"#vdash .box{background:var(--panel);border:1px solid var(--bd);border-radius:10px;padding:14px}#vdash .tool{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}#vdash .tool input{flex:1;min-width:200px;width:auto}#vdash .tw{overflow-x:auto}#vdash table{border-collapse:collapse;width:100%;min-width:760px}#vdash th,#vdash td{border:0;border-bottom:1px solid var(--bd);padding:9px 8px;text-align:left;font-size:13px;vertical-align:top}#vdash th{color:var(--mu);font-size:12px;font-weight:600}#vdash td.ac{white-space:nowrap}#vdash td.ac button{padding:5px 10px;font-size:12px;margin-right:4px}#vdash button.dg{background:#b91c1c;color:#fff}#vdash .em{text-align:center;color:var(--mu);padding:28px 8px}"
++"#tb{position:sticky;top:0;z-index:5;background:var(--panel);display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 0 10px;margin:0 0 6px;border-bottom:1px solid var(--bd)}#tb button{padding:7px 12px;font-size:13px}#tb span{font-size:12px;color:var(--mu)}#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#166534;color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;z-index:10000;display:none}@media print{#nav,#vdash,#tb,#toast{display:none!important}}";
+document.head.appendChild(st);
+var nav=document.createElement("div");nav.id="nav";
+nav.innerHTML='<div class="nb"><div class="br"><div class="bg">R</div>RDSS Witness Portal</div><nav><a id="nvd">Dashboard</a><a id="nvn">+ New Witness</a></nav><div class="nu"><span id="nvu"></span><button class="s" id="nvo">Logout</button></div></div>';
+document.body.insertBefore(nav,document.body.firstChild);
+var vd=document.createElement("div");vd.id="vdash";nav.after(vd);
+var toast=document.createElement("div");toast.id="toast";document.body.appendChild(toast);
+var tb=document.createElement("div");tb.id="tb";tb.innerHTML='<button class="s" id="tbb">&larr; Dashboard</button><button id="tbs">Save witness</button><span id="tbt"></span>';
+panel.insertBefore(tb,panel.firstChild);
+function say(t){toast.textContent=t;toast.style.display="block";clearTimeout(say.t);say.t=setTimeout(function(){toast.style.display="none"},1800)}
+function own(){return H.filter(function(x){return x.o===CU})}
+function persist(){try{localStorage.setItem("rdss_h",JSON.stringify(H))}catch(e){}}
+function when(x){return x.u?new Date(x.u).toLocaleString():(x.t||"").split(" | ")[0]}
+function status(){$("tbt").textContent=EDIT?"Editing saved witness":"New witness (not saved yet)"}
+function hideRestore(){var c=$("form").children;for(var i=0;i<c.length;i++){if(c[i].tagName==="H2"&&c[i].textContent==="Header")break;c[i].style.display="none"}}
+var ob2=build;build=function(){ob2.apply(this,arguments);hideRestore()};hideRestore();
+function setNav(v){$("nvd").className=v==="dash"?"on":"";$("nvn").className=v==="edit"&&!EDIT?"on":""}
+function saveW(){var t=new Date().toLocaleString()+" | Lot "+(S.f10||"-")+" | "+(S.f4||"-"),c=JSON.parse(JSON.stringify(S));
+if(EDIT&&H.indexOf(EDIT)>-1){EDIT.d=c;EDIT.t=t;EDIT.u=Date.now()}else{EDIT={t:t,o:CU,u:Date.now(),d:c};H.unshift(EDIT)}
+persist();dirty=false;status();setNav("edit");try{sync()}catch(e){}say("Witness saved");hist()}
+function leave(){if(view==="edit"&&dirty){if(confirm("You have unsaved changes.\nPress OK to save them, or Cancel to discard them."))saveW()}dirty=false}
+function showEdit(){view="edit";vd.style.display="none";wrap.style.display="";status();setNav("edit");render();window.scrollTo(0,0)}
+function fresh(){S={};var g=eng(CU);if(g){S.anm=g.n;S.ads=g.d;S.amb=g.m;S.aem=g.e}EDIT=null;save();build();render();dirty=false}
+function newW(){leave();fresh();showEdit()}
+function openW(x){leave();S=JSON.parse(JSON.stringify(x.d));EDIT=x;save();build();render();dirty=false;showEdit()}
+function esx(t){return esc(t||"-")}
+function fill(){var L=own().sort(function(a,b){return (b.u||0)-(a.u||0)}),q=($("dq")&&$("dq").value||"").toLowerCase().trim();
+var R=L.filter(function(x){var d=x.d||{};return !q||[d.ref,d.f10,d.f4,d.f2,d.f5,d.f6,d.f8,d.f9].join(" ").toLowerCase().indexOf(q)>-1});
+var m=new Date(),tm=L.filter(function(x){if(!x.u)return false;var d=new Date(x.u);return d.getMonth()===m.getMonth()&&d.getFullYear()===m.getFullYear()}).length,ds={};L.forEach(function(x){if(x.d&&x.d.f4)ds[x.d.f4]=1});
+$("s1").textContent=L.length;$("s2").textContent=tm;$("s3").textContent=Object.keys(ds).length;$("s4").textContent=L.length?when(L[0]):"-";
+$("tbd").innerHTML=R.length?R.map(function(x,i){var d=x.d||{},ix=H.indexOf(x);return"<tr><td>"+(i+1)+"</td><td>"+esx(d.ref)+"</td><td>"+esx(d.f1?fd(d.f1):"")+"</td><td>"+esx(d.f2)+"</td><td>"+esx(d.f4)+"</td><td>"+esx(d.f10)+"</td><td>"+esx(d.f8)+"</td><td>"+esc(when(x))+'</td><td class="ac"><button data-a="o" data-i="'+ix+'">Open</button><button class="s" data-a="p" data-i="'+ix+'">Print</button><button class="dg" data-a="d" data-i="'+ix+'">Delete</button></td></tr>'}).join(""):'<tr><td colspan="9" class="em">'+(L.length?"No witness matches your search.":"No witness yet. Click &ldquo;+ New Witness&rdquo; to create your first one.")+"</td></tr>"}
+function showDash(){leave();view="dash";wrap.style.display="none";var g=eng(CU)||{};
+vd.innerHTML='<h2 class="t">Welcome, '+esc(CU)+'</h2><p class="sub">'+esc(g.d||"")+' &middot; Your witness certificates</p><div class="cards"><div class="card"><span>Total witnesses</span><b id="s1">0</b></div><div class="card"><span>Created this month</span><b id="s2">0</b></div><div class="card"><span>Districts covered</span><b id="s3">0</b></div><div class="card"><span>Last saved</span><b class="sm" id="s4">-</b></div></div><div class="box"><div class="tool"><input id="dq" placeholder="Search by letter no., lot no., district, DISCOM, material..." autocomplete="off"><button id="dn">+ New Witness</button><button class="s" id="dbx">Download backup</button><button class="s" id="dbi">Restore backup</button></div><div class="tw"><table><thead><tr><th>#</th><th>Inspection Call Lr. No.</th><th>Sampling date</th><th>DISCOM</th><th>District</th><th>Lot No.</th><th>Material</th><th>Saved on</th><th>Actions</th></tr></thead><tbody id="tbd"></tbody></table></div></div>';
+vd.style.display="block";setNav("dash");fill();
+$("dq").addEventListener("input",fill);$("dn").onclick=newW;
+$("dbx").onclick=function(){$("bx").click()};$("dbi").onclick=function(){$("bi").click()};
+$("tbd").onclick=function(e){var b=e.target.closest("button");if(!b)return;var x=H[+b.dataset.i];if(!x)return;
+if(b.dataset.a==="o")openW(x);
+else if(b.dataset.a==="p"){openW(x);setTimeout(function(){window.print()},150)}
+else if(confirm("Delete this witness permanently?")){H.splice(+b.dataset.i,1);persist();fill();say("Witness deleted")}};window.scrollTo(0,0)}
+$("nvd").onclick=showDash;$("nvn").onclick=newW;$("tbb").onclick=showDash;$("tbs").onclick=saveW;
+$("nvo").onclick=function(){leave();$("lgo").click()};
+$("pr").onclick=function(){saveW();window.print()};
+$("form").addEventListener("input",function(){dirty=true});$("form").addEventListener("change",function(){dirty=true});
+$("cl").addEventListener("click",function(){dirty=true});
+$("bf").addEventListener("change",function(){[300,900,2000].forEach(function(t){setTimeout(function(){if(view==="dash")fill()},t)})});
+window.APP={in:function(){nav.style.display="block";$("nvu").textContent=CU;EDIT=null;dirty=false;view="";showDash()},
+out:function(){nav.style.display="none";vd.style.display="none";wrap.style.display="none";EDIT=null;dirty=false;view=""}};
+wrap.style.display="none";if(CU)APP.in();
+})();
 </script>
 </body>
 </html>

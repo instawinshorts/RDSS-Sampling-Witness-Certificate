@@ -326,7 +326,7 @@ var p=document.getElementById("paper"),w=document.getElementById("warn");
 if(!w){w=document.createElement("div");w.id="warn";w.textContent="Content is longer than one page. Please shorten some entries so the witness fits on a single page.";w.style.cssText="display:none;background:#b91c1c;color:#fff;padding:8px;border-radius:6px;margin-bottom:8px";p.parentNode.insertBefore(w,p)}
 p.classList.remove("s9");if(p.scrollHeight>1126)p.classList.add("s9");w.style.display=p.scrollHeight>1126?"block":"none"};
 document.getElementById("pr").onclick=function(){saveH();window.print()};
-var SHEET_URL="https://script.google.com/macros/s/XXXXXXXX/exec";
+var SHEET_URL="https://script.google.com/macros/s/AKfycbw3ADMMmofUM_UXKfafv4aEpNb-877rOwX-GrXHYKfhSnP-_oadaUnRX7SLNSf0fCMV/exec";
 function sync(){if(!SHEET_URL)return;try{var o={"Saved at":new Date().toLocaleString(),"Site Engineer":CU||""};
 F.forEach(function(f){var m=/^f(\d+)$/.exec(f[0]),v=autoTxt(f[0])||S[f[0]]||"";if(f[0]=="ref"&&v&&v.indexOf("/")<0)v="REC/RDSS/QAD/TPQMA/FMQI/"+v;if(f[2]=="date")v=fd(v);o[(m?m[1]+". ":/^f18/.test(f[0])?"18. First Sample Seal - ":/^f19/.test(f[0])?"19. Second Sample Seal - ":"")+f[1]]=v});
 o["Manufacturer present"]=S.dpr||"Present";o["Witness ID"]=S.wid||"";

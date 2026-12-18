@@ -172,8 +172,38 @@ function ed(){var h="";Object.keys(LN).forEach(function(k){h+="<label>"+LN[k]+'<
 var e=document.getElementById("lists");e.innerHTML=h;e.querySelectorAll("textarea").forEach(function(t){t.addEventListener("input",function(){LISTS[t.dataset.l]=t.value.split("\n").map(function(x){return x.trim()}).filter(Boolean);save();dl()})})}
 var XD={"cat": {"Transformers": ["250 KVA DTR", "100 KVA DTR", "63 KVA DTR", "25 KVA DTR"], "Cable": ["AB Cable (3x70 + 1x50 + 1x16 Sq.mm)", "AB Cable (3x50 + 1x35 Sq.mm)", "AB Cable (1x35 + 1x25 Sq.mm)", "AB Cable (1x70 + 1x70 Sq.mm)", "AB Cable (3x120 + 1x95 Sq.mm)", "AB Cable 3 Core (3x35 + 1x25 + 1x16 Sq.mm)", "AB Cable 3 Core (3x35 + 1x35 + 1x16 Sq.mm)", "AB Cable 3 Core (3x50 + 1x25 + 1x16 Sq.mm)", "AB Cable (3x120 + 1x70 + 1x16 Sq.mm)", "AB Cable 3 Core (3x95 + 1x70 + 1x16 Sq.mm)", "AB Cable 3 Core (3x95 + 1x50 + 1x16 Sq.mm)", "AB Cable (3x95 + 1x50 + 1x16 Sq.mm)", "AB Cable (3x50+1x35+1x16 Sq.mm)", "LT XLPE 1x50 Sq.mm", "LT XLPE 1x95 Sq.mm", "UG Cable HT 3 Core XLPE", "HT (11/22/33 kV) 3kV) 3 core XLPE Cable of various sizes", "HT UG Cable (3x300 sqmm Armoured)", "UG Cable (XLPE 3x185 Sq.mm)", "UG Cable (XLPE 3x185 Sq.mm) Armoured Cable", "HT UG (11 kV) XLPE (3x185 Sq.mm)", "HT UG Cable (XLPE 3x185 Sq.mm) Armoured"], "Conductor": ["ACSR Racoon Conductor", "AAAC/ACSR Racoon Conductor - 7 Wire", "AAAC Conductor - 7 Wire (Racoon)", "ACSR Rabbit Conductor", "11 KV ACSR Rabbit Conductor", "ACSR Rabbit Conductor - 50 sqmm", "ACSR Weasel Conductor", "ACSR Weasel Conductor - 7 Wire", "AAAC/ACSR Conductor - 7 Wire", "AAAC/ACSR Conductor - 7 Wire (Weasel)", "AAAC Conductor", "AAAC/ACSR Conductor", "AAAC Conductor 19 Wire - 120 Sq.mm", "AAAC Conductor 19 Wire", "ACSR Racoon Conductor - 7 Wire", "ACSR Dog Conductor (100 Sq.mm)", "ACSR Conductor - 7 Wire (Rabbit)", "A/59 ACS (Rabbit) Covered conductor - 7 Wire", "ACSR Conductor - Squirrel", "ACSR Conductor - 13 Wire", "ACSR Wolf Conductor (150 Sq.mm) - 37 Wire", "ACSR Rabbit Conductor - 7 Wire"], "Insulator": ["Insulator Disc (11/22/33 kV)", "Insulator Disc (11 kV) - 45 kN", "Insulator Disc (11 kV) - 70 kN", "Insulator Disc (11 kV) - 90 kN", "Insulator Disc (11/22/33 kV) - 45 kN", "Insulator Disc (11/22/33 kV) - 70 kN", "Insulator Pin (11 kV) - 5 kN", "Insulator Pin (11 kV) - 10 kN", "Insulator Pin (33 kV)", "Insulator Post/Pin (11/22/33 kV)", "Insulator Shackle/Pin (0.4 kV)", "Insulator Shackle (0.4 kV)", "Insulator Pin (11 kV)", "Insulator Disc (11 kV)", "Insulator Disc (Polymer Tension Insulator 11 kV - 90 kN)", "Insulators - LT Pin", "Insulators - Pin (0.4 kV)", "Insulators - LT Pin (0.4 kV)"], "Pole": ["PSC Pole", "PCC Pole", "9 Mtr Long PCC Pole", "8 Mtr Long PCC Pole", "PSC Pole (9.75 Mtr.)", "PSC Pole (8.5 Mtr.)", "PSC Pole (7.5 Mtr.)", "STP Pole", "STP Pole (7.5 Mtr.)", "STP Pole (410 SP - 09)", "STP Pole (410 SP - 32)", "STP Pole (9 Mtr.)", "STP Pole (14.5 Mtr.)", "12 Mtr STP Pole SP-66", "STP Pole (12 Mtr.)", "STP Pole (SP-22) 8.5 Mtr.", "STP Pole (SP-22)", "STP Pole (SP-56)"]}, "discom": {"APDCL": {"tkc": ["M/s. ABCI Infrastructure Pvt Ltd", "M/s. Bhattachaar jee Construction", "M/s. Electrokings Project Private Limited", "M/s. Enn Aar Poles", "M/s. Everlite Engineering Industries", "M/s. Habi Infrastructure", "M/s. Habibar Rahman", "M/s. Hemen Deka", "M/s. Hemen Deka LLP", "M/s. Jayanta Khound", "M/s. JD Construction", "M/s. Krishtisikha Electrical Enterprise", "M/s. Lahon Banigjyik Enterprise", "M/s. Laser Power & Infra Private Limited", "M/s. Lumino Industries Limited", "M/s. Naruttam Changmai", "M/s. NK Power & Infrastructure Private Limited", "M/s. NS Electrical Construction", "M/s. OK Enterprise in JV with Habi Infrastructure", "M/s. OMBL Infra projects Pvt Ltd", "M/s. Premier Enterprises", "M/s. Purbanchal Synergies Private Limited", "M/s. RK Enterprise in JV with Dilip Kumar Saikia", "M/s. Sankalpa Associates", "M/s. Sri Gopikrishna Infrastructure Pvt Limited", "M/s. SRV Techno Engineering Private Limited", "M/s. Subansiri Trading Company", "M/s. UK Enterprise"], "dist": ["Bajali", "Bajali - Addl. Hhs", "Baksa", "Baksa - Addl. Hhs", "Barpeta", "Barpeta - Addl. Hhs", "Biswanath", "Biswanath - Addl. Hhs", "Bongaigaon", "Bongaigaon - Addl. Hhs", "Cachar", "Cachar - Addl Hhs", "Charaideo", "Charaideo - Addl. Hhs", "Chirang", "Chirang - Addl. Hhs", "Darrang", "Darrang - Addl Hhs", "Dhemaji", "Dhemaji - Addl. Hhs", "Dhubri", "Dhubri - Addl Hhs", "Dibrugarh", "Dibrugarh - Addl Hhs", "Dima Hasao", "Dima Hasao - Addl. Hhs", "Goalpara", "Goalpara - Addl Hhs", "Golaghat", "Golaghat - Addl. Hhs", "Hailakandi", "Hailakandi - Addl. Hhs", "Hojai", "Hojai - Addl. Hhs", "Jorhat", "Jorhat - Addl. Hhs", "Kamrup", "Kamrup Metro", "Kamrup Metro - Addl. Hhs", "Kamrup Rural - Addl. Hhs", "Karbi Anglong", "Karbi Anglong - Addl. Hhs", "Karimganj", "Karimganj - Addl. Hhs", "Kokrajhar", "Kokrajhar - Addl. Hhs", "Lakhimpur", "Lakhimpur - Addl. Hhs", "Majuli", "Majuli - Addl. Hhs", "Morigaon", "Morigaon - Addl. Hhs", "Nagaon", "Nagaon - Addl. Hhs", "Nalbari", "Nalbari - Addl. Hhs", "Sivasagar", "Sivasagar - Addl. Hhs", "Sonitpur", "Sonitpur - Addl. Hhs", "South Salamara - Addl. Hhs", "South Salmara Mancachar", "Tamulpur - Addl. Hhs", "Tinsukia", "Tinsukia - Addl. Hhs", "Udalguri", "Udalguri - Addl. Hhs", "West Karbi Anglong", "West Karbi Anglong - Addl. Hhs"]}, "WBSEDCL": {"tkc": ["M/s. Ankita Electricals", "M/s. Avisikta", "M/s. Bajel Projects Limited", "M/s. Cabcon India Limited", "M/s. Gargo Traders", "M/s. Jakson Ltd", "M/s. Jayshree Sales Agency", "M/s. JD Cables Pvt. Ltd.", "M/s. Kassa Industries", "M/s. KRYFS Power components Ltd", "M/s. Laser Power & Infra Private Limited", "M/s. Lumino Industries Limited", "M/s. Maa Manasa Vyapaar", "M/s. Polycab India Ltd", "M/s. RKS Engineer & Contractor", "M/s. Roys Cable Pvt Ltd", "M/s. Sengupta Enterprise", "M/s. Tarun Enterprises", "M/s. Tarun Enterprises JV", "M/s. Universal MEP Projects"], "dist": ["24 Paraganas North", "24 Paraganas South", "Alipurduar", "Bankura", "Bidhan Nagar", "Birbhum", "Coochbehar", "Darjeeling", "Dinajpur Dakshin", "Dinajpur Uttar", "Hooghly", "Howrah", "Jalpaiguri", "Malda", "Murshidabad", "Nadia", "Paschim Burdwan", "Paschim Medinipur", "Paschim Midnapur", "Purba Burdwan", "Purba Medinipur", "Purulia"]}, "ARUNACHAL PD": {"tkc": ["M/s. A.R. Enterprises", "M/s. Assam Electric Store", "M/s. Assam Electrical Store", "M/s. Cherom Trading Company", "M/s. D&G Construction", "M/s. E&K Enterprises", "M/s. Industrial System LLP", "M/s. Nirvana Enterprises", "M/s. P.N. Associates", "M/s. Reniya Enterprise", "M/s. Singhi Infrapower Projects Private Ltd.", "M/s. T & T Projects Limited", "M/s. Techno Power Enterprises Pvt. Ltd.", "M/s. Trans Arunachal Power System", "M/s. Win Power Indra Pvt. Ltd."], "dist": ["Anjaw", "Capital Complex", "Capital Complex - Da-Jgua", "Changlang", "Changlang - Addl. Hhs", "Dibang Valley", "East Siang", "East Kameng", "East Kameng - Addl. Hhs", "Kamle", "Kamle - Addl. Hhs", "Kra Daadi", "Kra Daadi - Addl Hhs", "Kurung Kumey", "Kurung Kumey - Addl. Hhs", "Kurung Kumey - VVP", "Leparada", "Lohit", "Longding", "Lower Dibang Valley", "Lower Dibang Valley - Addl. Hhs", "Lower Siang", "Lower Subansiri", "Namsai", "Pakke Kessang", "Pakke Kessang - Addl. Hhs", "Papum Pare", "Papum Pare - Addl. Hhs", "Shi Yomi", "Shi Yomi - Addl. Hhs", "Siang", "Tawang", "Tirap", "Upper Siang", "Upper Subansiri", "West Kameng", "West Siang", "West Siang - Addl. Hhs"]}}, "mat": ["250 KVA DTR", "100 KVA DTR", "63 KVA DTR", "25 KVA DTR", "AB Cable (3x70 + 1x50 + 1x16 Sq.mm)", "AB Cable (3x50 + 1x35 Sq.mm)", "AB Cable (1x35 + 1x25 Sq.mm)", "AB Cable (1x70 + 1x70 Sq.mm)", "AB Cable (3x120 + 1x95 Sq.mm)", "AB Cable 3 Core (3x35 + 1x25 + 1x16 Sq.mm)", "AB Cable 3 Core (3x35 + 1x35 + 1x16 Sq.mm)", "AB Cable 3 Core (3x50 + 1x25 + 1x16 Sq.mm)", "AB Cable (3x120 + 1x70 + 1x16 Sq.mm)", "AB Cable 3 Core (3x95 + 1x70 + 1x16 Sq.mm)", "AB Cable 3 Core (3x95 + 1x50 + 1x16 Sq.mm)", "AB Cable (3x95 + 1x50 + 1x16 Sq.mm)", "AB Cable (3x50+1x35+1x16 Sq.mm)", "LT XLPE 1x50 Sq.mm", "LT XLPE 1x95 Sq.mm", "UG Cable HT 3 Core XLPE", "HT (11/22/33 kV) 3kV) 3 core XLPE Cable of various sizes", "HT UG Cable (3x300 sqmm Armoured)", "UG Cable (XLPE 3x185 Sq.mm)", "UG Cable (XLPE 3x185 Sq.mm) Armoured Cable", "HT UG (11 kV) XLPE (3x185 Sq.mm)", "HT UG Cable (XLPE 3x185 Sq.mm) Armoured", "ACSR Racoon Conductor", "AAAC/ACSR Racoon Conductor - 7 Wire", "AAAC Conductor - 7 Wire (Racoon)", "ACSR Rabbit Conductor", "11 KV ACSR Rabbit Conductor", "ACSR Rabbit Conductor - 50 sqmm", "ACSR Weasel Conductor", "ACSR Weasel Conductor - 7 Wire", "AAAC/ACSR Conductor - 7 Wire", "AAAC/ACSR Conductor - 7 Wire (Weasel)", "AAAC Conductor", "AAAC/ACSR Conductor", "AAAC Conductor 19 Wire - 120 Sq.mm", "AAAC Conductor 19 Wire", "ACSR Racoon Conductor - 7 Wire", "ACSR Dog Conductor (100 Sq.mm)", "ACSR Conductor - 7 Wire (Rabbit)", "A/59 ACS (Rabbit) Covered conductor - 7 Wire", "ACSR Conductor - Squirrel", "ACSR Conductor - 13 Wire", "ACSR Wolf Conductor (150 Sq.mm) - 37 Wire", "ACSR Rabbit Conductor - 7 Wire", "Insulator Disc (11/22/33 kV)", "Insulator Disc (11 kV) - 45 kN", "Insulator Disc (11 kV) - 70 kN", "Insulator Disc (11 kV) - 90 kN", "Insulator Disc (11/22/33 kV) - 45 kN", "Insulator Disc (11/22/33 kV) - 70 kN", "Insulator Pin (11 kV) - 5 kN", "Insulator Pin (11 kV) - 10 kN", "Insulator Pin (33 kV)", "Insulator Post/Pin (11/22/33 kV)", "Insulator Shackle/Pin (0.4 kV)", "Insulator Shackle (0.4 kV)", "Insulator Pin (11 kV)", "Insulator Disc (11 kV)", "Insulator Disc (Polymer Tension Insulator 11 kV - 90 kN)", "Insulators - LT Pin", "Insulators - Pin (0.4 kV)", "Insulators - LT Pin (0.4 kV)", "PSC Pole", "PCC Pole", "9 Mtr Long PCC Pole", "8 Mtr Long PCC Pole", "PSC Pole (9.75 Mtr.)", "PSC Pole (8.5 Mtr.)", "PSC Pole (7.5 Mtr.)", "STP Pole", "STP Pole (7.5 Mtr.)", "STP Pole (410 SP - 09)", "STP Pole (410 SP - 32)", "STP Pole (9 Mtr.)", "STP Pole (14.5 Mtr.)", "12 Mtr STP Pole SP-66", "STP Pole (12 Mtr.)", "STP Pole (SP-22) 8.5 Mtr.", "STP Pole (SP-22)", "STP Pole (SP-56)"]};
 XD.eng=[{"n": "Er. Abhyuday Ashok", "d": "Field Engineer", "m": "7905137270", "e": "mercados.tpqma@gmail.com"}, {"n": "Er. Uddipta Patwary", "d": "Field Engineer", "m": "8486525016", "e": "mercados.tpqma@gmail.com"}, {"n": "Er. Bhargab Singha", "d": "Field Engineer", "m": "8011124159", "e": "mercados.tpqma@gmail.com"}, {"n": "Er. Jamal Ali", "d": "Team Leader", "m": "8822639502", "e": "mercados.tpqma@gmail.com"}, {"n": "Er. Pintu Dey", "d": "Field Engineer", "m": "9435702255", "e": "mercados.tpqma@gmail.com"}];
-try{var M=JSON.parse(localStorage.getItem("rdss_master")||window.__EMB||"null");if(M){if(M.discom&&Object.keys(M.discom).length)XD.discom=M.discom;if(M.cat&&Object.keys(M.cat).length){XD.cat=M.cat;XD.mat=[].concat.apply([],Object.keys(M.cat).map(function(k){return M.cat[k]}))}if(M.eng&&M.eng.length)XD.eng=M.eng;if(M.mfr&&M.mfr.length)XD.mfr=M.mfr;if(M.labs&&M.labs.length)window.__MLABS=M.labs;if(M.is)window.__MIS=M.is;XD.siteN=M.site;XD.labN=M.lab}}catch(e){}
-window.__RL=function(){var l=(window.__role==="lab"?XD.labN:XD.siteN)||null,bo=(XD.siteN||[]).concat(XD.labN||[]);return XD.eng.filter(function(e){return!l||l.indexOf(e.n)>-1||bo.indexOf(e.n)<0})};
+try{var M=JSON.parse(localStorage.getItem("rdss_master")||window.__EMB||"null");if(M){if(M.discom&&Object.keys(M.discom).length)XD.discom=M.discom;if(M.cat&&Object.keys(M.cat).length){XD.cat=M.cat;XD.mat=[].concat.apply([],Object.keys(M.cat).map(function(k){return M.cat[k]}))}if(M.eng&&M.eng.length)XD.eng=M.eng;if(M.engRows&&M.engRows.length)XD.engRows=M.engRows;if(M.owners&&M.owners.length)window.__OWNERS=M.owners;if(M.mfr&&M.mfr.length)XD.mfr=M.mfr;if(M.labs&&M.labs.length)window.__MLABS=M.labs;if(M.is)window.__MIS=M.is;XD.siteN=M.site;XD.labN=M.lab}}catch(e){}
+window.__OWNERS=window.__OWNERS||[];
+window.__canLogin=function(name,roleStr){
+  var r=String(roleStr||window.__role||"site").toUpperCase();
+  if(XD.engRows&&XD.engRows.length){
+    var matches=XD.engRows.filter(function(x){return String(x.n||"").toLowerCase()===String(name||"").toLowerCase()});
+    if(!matches.length)return{ok:false,reason:"Account not found in Engineer_Details sheet."};
+    var roleMatch=matches.filter(function(x){var xr=String(x.role||"SITE").toUpperCase();return xr===r||xr==="BOTH"});
+    if(!roleMatch.length)return{ok:false,reason:"You do not have "+r+" login access. Contact Owner."};
+    var activeMatch=roleMatch.filter(function(x){return String(x.status||"Active").toLowerCase()==="active"});
+    if(!activeMatch.length)return{ok:false,reason:"Your account status is "+(roleMatch[0].status||"Inactive")+". Contact Owner."};
+    return{ok:true,row:activeMatch[0]};
+  }
+  return{ok:true,row:null};
+};
+window.__RL=function(){
+  var r=String(window.__role||"site").toUpperCase();
+  if(XD.engRows&&XD.engRows.length){
+    var seen={},out=[];
+    XD.engRows.forEach(function(x){
+      var xr=String(x.role||"SITE").toUpperCase();
+      var st=String(x.status||"Active").toLowerCase();
+      if(st!=="active")return;
+      if(xr!==r&&xr!=="BOTH")return;
+      var k=String(x.n||"").toLowerCase();
+      if(!k||seen[k])return;seen[k]=1;out.push(x);
+    });
+    return out;
+  }
+  var l=(window.__role==="lab"?XD.labN:XD.siteN)||null,bo=(XD.siteN||[]).concat(XD.labN||[]);
+  return XD.eng.filter(function(e){return!l||l.indexOf(e.n)>-1||bo.indexOf(e.n)<0});
+};
 window.__isDef=function(s){s=String(s||"");var t=s.toLowerCase();
 if(/xlpe|ht cable|power cable/.test(t))return"IS 7098 (Part-1):1988";
 if(/ab cable|aerial bunch|abc/.test(t))return"IS 14255:1995 (Reaffirmed 2020)";
@@ -262,24 +292,85 @@ if(READY){build();render()}if(window.APP)APP.in()}
 function logout(){CU=null;try{localStorage.removeItem("rdss_user");sessionStorage.removeItem("rdss_user")}catch(e){}
 S={};ov.style.display="flex";$("lgu").value="";show("login");build();render();if(window.APP)APP.out()}
 window.RDSS_LOGOUT=logout;
+function postSheet(payload){
+  var url=window.SHEET_URL||"https://script.google.com/macros/s/AKfycbxMeFHhEEhvNPLXH7CMMH2Lv-ncHxZLVykjwWfIQ9W7Taa6Tr6zGEOK2pGlvuqd-diw6g/exec";
+  return fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+    .then(function(r){return r.json()}).catch(function(){return{ok:false}});
+}
+window.__postSheet=postSheet;
+function getStoredPw(n){
+  if(XD.engRows&&XD.engRows.length){
+    for(var i=0;i<XD.engRows.length;i++){
+      if(String(XD.engRows[i].n||"").toLowerCase()===String(n||"").toLowerCase()&&XD.engRows[i].pw)return String(XD.engRows[i].pw);
+    }
+  }
+  var g=eng(n);if(g&&g.pw)return String(g.pw);
+  return pws()[n]||"";
+}
+function matchPw(n,entered,stored){
+  if(!stored)return false;
+  return stored===entered||stored===hp(n,entered);
+}
 function newpw(n){var a=$("lgn").value,b=$("lgc").value;
 if(a.length<6){msg("Password must be at least 6 characters.");return false}
 if(a!==b){msg("The two passwords do not match.");return false}
-setpw(n,a);return true}
+var o=pws();o[n]=a;try{localStorage.setItem("rdss_pw",JSON.stringify(o))}catch(e){}
+(XD.engRows||[]).forEach(function(x){if(String(x.n||"").toLowerCase()===String(n||"").toLowerCase())x.pw=a});
+var g=eng(n);if(g)g.pw=a;
+return a}
 function go(){
-if(mode==="owner"){var u=$("lgun").value.trim(),p=$("lgp").value;
-if(u.toLowerCase()===OWNER.toLowerCase()&&sha("rdss|owner|"+OWNER+"|"+p)===OH)enter(OWNER);else msg("Incorrect username or password.");return}
-if(mode==="reg"){var nm=$("rgn").value.replace(/\s+/g," ").trim(),ds=$("rgd").value.replace(/\s+/g," ").trim();
-if(!nm||!ds){msg("Please enter your name and designation.");return}
-if(nm.toLowerCase()===OWNER.toLowerCase()||XD.eng.some(function(e){return e.n.toLowerCase()===nm.toLowerCase()})){msg("This name is already registered. Use Login or Forgot password.");return}
-if(!newpw(nm))return;
-var ne={n:nm,d:ds,m:"",e:""};XD.eng.push(ne);if(window.__undel)__undel(ne.n);try{var l=JSON.parse(localStorage.getItem("rdss_eng")||"[]");l.push(ne);localStorage.setItem("rdss_eng",JSON.stringify(l))}catch(x){}
-fillSel();enter(nm);return}
+if(mode==="owner"){
+  var u=$("lgun").value.trim(),p=$("lgp").value;
+  var owners=(window.__OWNERS&&window.__OWNERS.length)?window.__OWNERS:[];
+  if(owners.length){
+    var m=null;
+    for(var i=0;i<owners.length;i++){
+      if(String(owners[i].username||"").toLowerCase()===u.toLowerCase()){m=owners[i];break}
+    }
+    if(!m){msg("Incorrect username or password.");return}
+    if(String(m.status||"Active").toLowerCase()!=="active"){msg("Owner account is "+m.status+".");return}
+    var okPw=(m.password===p)||(m.password===sha("rdss|owner|"+m.username+"|"+p));
+    if(!okPw){msg("Incorrect username or password.");return}
+    OWNER=m.username;
+    postSheet({action:"logLogin",name:OWNER});
+    enter(OWNER);
+    return;
+  }
+  if(u.toLowerCase()===OWNER.toLowerCase()&&sha("rdss|owner|"+OWNER+"|"+p)===OH){postSheet({action:"logLogin",name:OWNER});enter(OWNER)}
+  else msg("Incorrect username or password.");
+  return;
+}
+if(mode==="reg"){
+  var nm=$("rgn").value.replace(/\s+/g," ").trim(),ds=$("rgd").value.replace(/\s+/g," ").trim();
+  var roleNow=String(window.__role||"site").toUpperCase();
+  if(!nm||!ds){msg("Please enter your name and designation.");return}
+  if(nm.toLowerCase()===OWNER.toLowerCase()||XD.eng.some(function(e){return e.n.toLowerCase()===nm.toLowerCase()})){msg("This name is already registered. Use Login or Forgot password.");return}
+  var plainPw=newpw(nm);if(!plainPw)return;
+  var ne={uid:"",n:nm,d:ds,m:"",e:"",role:roleNow,status:"Active",pw:plainPw,lastLogin:new Date().toLocaleString()};
+  XD.eng.push(ne);
+  XD.engRows=XD.engRows||[];XD.engRows.push(ne);
+  if(roleNow==="LAB"){XD.labN=XD.labN||[];XD.labN.push(nm)}else{XD.siteN=XD.siteN||[];XD.siteN.push(nm)}
+  if(window.__undel)__undel(ne.n);
+  try{var l=JSON.parse(localStorage.getItem("rdss_eng")||"[]");l.push(ne);localStorage.setItem("rdss_eng",JSON.stringify(l))}catch(x){}
+  postSheet({action:"registerEngineer",name:nm,designation:ds,mobile:"",email:"",role:roleNow,status:"Active",password:plainPw});
+  fillSel();enter(nm);return;
+}
 var n=$("lgu").value,g=eng(n);
 if(!g){msg("Please select your name.");return}
-if(mode==="login"){if(pws()[n]!==hp(n,$("lgp").value)){msg("Incorrect password.");return}enter(n)}
-else if(newpw(n))enter(n)}
-$("lgu").onchange=function(){var n=$("lgu").value;show(n&&!pws()[n]?"create":"login")};
+var chk=window.__canLogin?window.__canLogin(n,window.__role):{ok:true};
+if(!chk.ok){msg(chk.reason||"Login not permitted.");return}
+if(mode==="login"){
+  var stored=getStoredPw(n);
+  if(!matchPw(n,$("lgp").value,stored)){msg("Incorrect password.");return}
+  postSheet({action:"logLogin",name:n});
+  enter(n);
+}else{
+  var pwSet=newpw(n);if(!pwSet)return;
+  postSheet({action:"updatePassword",name:n,password:pwSet}).then(function(){postSheet({action:"logLogin",name:n})});
+  enter(n);
+}}
+$("lgu").onchange=function(){var n=$("lgu").value;show(n&&!getStoredPw(n)?"create":"login")};
+window.__fillLoginSel=fillSel;
 $("lgb").onclick=go;
 ["lgp","lgn","lgc","lgun"].forEach(function(i){$(i).addEventListener("keydown",function(e){if(e.key==="Enter")go()})});
 $("lgf").onclick=function(){if(!$("lgu").value){msg("Select your name first.");return}show("forgot")};
@@ -355,7 +446,7 @@ var p=document.getElementById("paper"),w=document.getElementById("warn");
 if(!w){w=document.createElement("div");w.id="warn";w.textContent="Content is longer than one page. Please shorten some entries so the witness fits on a single page.";w.style.cssText="display:none;background:#b91c1c;color:#fff;padding:8px;border-radius:6px;margin-bottom:8px";p.parentNode.insertBefore(w,p)}
 p.classList.remove("s9");if(p.scrollHeight>1126)p.classList.add("s9");w.style.display=p.scrollHeight>1126?"block":"none"};
 document.getElementById("pr").onclick=function(){saveH();window.print()};
-var SHEET_URL="https://script.google.com/macros/s/AKfycbxMeFHhEEhvNPLXH7CMMH2Lv-ncHxZLVykjwWfIQ9W7Taa6Tr6zGEOK2pGlvuqd-diw6g/exec";
+var SHEET_URL=window.SHEET_URL="https://script.google.com/macros/s/AKfycbxMeFHhEEhvNPLXH7CMMH2Lv-ncHxZLVykjwWfIQ9W7Taa6Tr6zGEOK2pGlvuqd-diw6g/exec";
 function sync(){if(!SHEET_URL)return;try{var o={"Saved at":new Date().toLocaleString(),"Site Engineer":CU||""};
 F.forEach(function(f){var m=/^f(\d+)$/.exec(f[0]),v=autoTxt(f[0])||S[f[0]]||"";if(f[0]=="ref"&&v&&v.indexOf("/")<0)v="REC/RDSS/QAD/TPQMA/FMQI/"+v;if(f[2]=="date")v=fd(v);o[(m?m[1]+". ":/^f18/.test(f[0])?"18. First Sample Seal - ":/^f19/.test(f[0])?"19. Second Sample Seal - ":"")+f[1]]=v});
 o["Manufacturer present"]=S.dpr||"Present";o["Witness ID"]=S.wid||"";
@@ -462,24 +553,70 @@ function pwAll(){try{return JSON.parse(localStorage.getItem("rdss_pw")||"{}")}ca
 function pwSave(o){try{localStorage.setItem("rdss_pw",JSON.stringify(o))}catch(e){}}
 function selRefresh(){var l=$("lgu");if(l)l.innerHTML='<option value="">Select your name</option>'+__RL().map(function(e){return'<option value="'+esc(e.n)+'">'+esc(e.n)+'</option>'}).join("")}
 var engEdit=-1;
-function showEng(){if(!isO())return;leave();view="eng";wrap.style.display="none";setNav();var pw=pwAll();
-var rows=XD.eng.map(function(e,i){var c=H.filter(function(x){return x.o===e.n&&!x.del}).length,ps=pw[e.n]?"Set":"Not set",h="<tr><td>"+(i+1)+"</td><td>"+esc(e.n)+"</td>";
-if(i===engEdit)return h+'<td><input id="ed_d" value="'+esc(e.d)+'"></td><td><input id="ed_m" value="'+esc(e.m)+'"></td><td><input id="ed_e" value="'+esc(e.e)+'"></td><td>'+ps+"</td><td>"+c+'</td><td class="ac"><button data-a="sv" data-i="'+i+'">Save</button><button class="s" data-a="cx" data-i="'+i+'">Cancel</button></td></tr>';
-return h+"<td>"+esx(e.d)+"</td><td>"+esx(e.m)+"</td><td>"+esx(e.e)+"</td><td>"+ps+"</td><td>"+c+'</td><td class="ac"><button data-a="ed" data-i="'+i+'">Edit</button><button class="s" data-a="sp" data-i="'+i+'">Set password</button><button class="dg" data-a="rp" data-i="'+i+'">Reset password</button><button class="dg" data-a="dl" data-i="'+i+'">Delete</button></td></tr>'}).join("");
-vd.innerHTML='<h2 class="t">Engineers</h2><p class="sub">View and edit engineer details and passwords (owner only). Passwords are stored as one-way codes, so they cannot be displayed. Use Set password or Reset password instead.</p><div class="box"><div class="tw"><table><thead><tr><th>#</th><th>Name</th><th>Designation</th><th>Mobile</th><th>E-mail</th><th>Password</th><th>Witnesses</th><th>Actions</th></tr></thead><tbody id="engb">'+rows+'</tbody></table></div></div><div class="box" style="margin-top:14px"><b>Add engineer</b><div class="tool" style="margin-top:8px"><input id="an" placeholder="Full name"><input id="ad" placeholder="Designation"><input id="am" placeholder="Mobile"><input id="ae" placeholder="E-mail"><button id="aa">Add engineer</button></div></div>';
+function engListForOwner(){
+  if(XD.engRows&&XD.engRows.length)return XD.engRows;
+  return XD.eng.map(function(e){return{uid:e.uid||"",n:e.n,d:e.d||"",m:e.m||"",e:e.e||"",role:e.role||"SITE",status:e.status||"Active",pw:e.pw||"",lastLogin:e.lastLogin||""}});
+}
+function showEng(){if(!isO())return;leave();view="eng";wrap.style.display="none";setNav();var pw=pwAll();var list=engListForOwner();
+var rows=list.map(function(e,i){
+  var c=H.filter(function(x){return x.o===e.n&&!x.del}).length;
+  var pval=e.pw||pw[e.n]||"";
+  var ps=pval?(pval.length===64&&/^[0-9a-f]{64}$/i.test(pval)?"Set (hashed)":esc(pval)):"Not set";
+  var h="<tr><td>"+(i+1)+"</td><td>"+esx(e.uid)+"</td><td>"+esc(e.n)+"</td>";
+  if(i===engEdit)return h+'<td><select id="ed_r"><option'+(String(e.role).toUpperCase()==="SITE"?" selected":"")+'>SITE</option><option'+(String(e.role).toUpperCase()==="LAB"?" selected":"")+'>LAB</option><option'+(String(e.role).toUpperCase()==="BOTH"?" selected":"")+'>BOTH</option></select></td>'
+    +'<td><select id="ed_s"><option'+(String(e.status||"Active").toLowerCase()==="active"?" selected":"")+'>Active</option><option'+(String(e.status||"").toLowerCase()==="inactive"?" selected":"")+'>Inactive</option></select></td>'
+    +'<td><input id="ed_d" value="'+esc(e.d)+'"></td><td><input id="ed_m" value="'+esc(e.m)+'"></td><td><input id="ed_e" value="'+esc(e.e)+'"></td><td>'+ps+"</td><td>"+esx(e.lastLogin)+"</td><td>"+c+'</td><td class="ac"><button data-a="sv" data-i="'+i+'">Save</button><button class="s" data-a="cx" data-i="'+i+'">Cancel</button></td></tr>';
+  return h+"<td><b>"+esx(e.role||"SITE")+"</b></td><td>"+esx(e.status||"Active")+"</td><td>"+esx(e.d)+"</td><td>"+esx(e.m)+"</td><td>"+esx(e.e)+"</td><td>"+ps+"</td><td>"+esx(e.lastLogin)+"</td><td>"+c+'</td><td class="ac"><button data-a="ed" data-i="'+i+'">Edit</button><button class="s" data-a="sp" data-i="'+i+'">Set password</button><button class="dg" data-a="rp" data-i="'+i+'">Reset password</button></td></tr>'}).join("");
+vd.innerHTML='<h2 class="t">Engineers</h2><p class="sub">Synced live with <b>Engineer_Details</b> sheet (owner only). Any change to Role, Status, or Password reflects immediately on login.</p><div class="box"><div class="tw"><table><thead><tr><th>#</th><th>User ID</th><th>Name</th><th>Role</th><th>Status</th><th>Designation</th><th>Mobile</th><th>E-mail</th><th>Password</th><th>Last Login</th><th>Witnesses</th><th>Actions</th></tr></thead><tbody id="engb">'+rows+'</tbody></table></div></div><div class="box" style="margin-top:14px"><b>Add engineer (saves to Engineer_Details sheet)</b><div class="tool" style="margin-top:8px"><input id="an" placeholder="Full name"><input id="ad" placeholder="Designation"><input id="am" placeholder="Mobile"><input id="ae" placeholder="E-mail"><select id="ar"><option value="SITE">SITE</option><option value="LAB">LAB</option><option value="BOTH">BOTH</option></select><input id="ap" placeholder="Password (optional)"><button id="aa">Add engineer</button></div></div>';
 vd.style.display="block";
-$("engb").onclick=function(ev){var b=ev.target.closest("button");if(!b)return;var a=b.dataset.a,i=+b.dataset.i,e=XD.eng[i];
+$("engb").onclick=function(ev){var b=ev.target.closest("button");if(!b)return;var a=b.dataset.a,i=+b.dataset.i,listNow=engListForOwner(),e=listNow[i];if(!e)return;
 if(a==="ed"){engEdit=i;showEng()}else if(a==="cx"){engEdit=-1;showEng()}
-else if(a==="sv"){e.d=$("ed_d").value.trim();e.m=$("ed_m").value.trim();e.e=$("ed_e").value.trim();ENG_OV[e.n]={d:e.d,m:e.m,e:e.e};try{localStorage.setItem("rdss_eng_ov",JSON.stringify(ENG_OV))}catch(x){}engEdit=-1;say("Engineer details saved");showEng()}
-else if(a==="sp"){var p=prompt("Set a new password for "+e.n+" (minimum 6 characters):");if(p===null)return;if(p.length<6){alert("Password must be at least 6 characters.");return}var o=pwAll();o[e.n]=window.__sha("rdss|"+e.n+"|"+p);pwSave(o);say("Password set");showEng()}
-else if(a==="dl"){if(confirm("Delete engineer "+e.n+"?\nThey will no longer be able to log in. Saved witnesses are kept.")){var dd=[];try{dd=JSON.parse(localStorage.getItem("rdss_eng_del")||"[]")}catch(x){}dd.push(e.n);try{localStorage.setItem("rdss_eng_del",JSON.stringify(dd));localStorage.setItem("rdss_eng",JSON.stringify(JSON.parse(localStorage.getItem("rdss_eng")||"[]").filter(function(z){return z.n!==e.n})))}catch(x){}var o3=pwAll();delete o3[e.n];pwSave(o3);var tt=[];try{tt=JSON.parse(localStorage.getItem("rdss_eng_trash")||"[]")}catch(x){}tt.unshift({n:e.n,d:e.d,m:e.m,e:e.e,del:Date.now()});try{localStorage.setItem("rdss_eng_trash",JSON.stringify(tt))}catch(x){}XD.eng.splice(i,1);engEdit=-1;selRefresh();say("Engineer moved to Trash");showEng()}}
-else if(a==="rp"){if(confirm("Reset password for "+e.n+"?\nThe engineer will be asked to create a new password at next login.")){var o2=pwAll();delete o2[e.n];pwSave(o2);say("Password reset");showEng()}}};
-$("aa").onclick=function(){var n=$("an").value.replace(/\s+/g," ").trim();if(!n){alert("Please enter the engineer's name.");return}
-if(n.toLowerCase()===OWNER.toLowerCase()||XD.eng.some(function(e){return e.n.toLowerCase()===n.toLowerCase()})){alert("This name already exists.");return}
-var ne={n:n,d:$("ad").value.trim(),m:$("am").value.trim(),e:$("ae").value.trim()};XD.eng.push(ne);if(window.__undel)__undel(ne.n);
-try{var l=JSON.parse(localStorage.getItem("rdss_eng")||"[]");l.push(ne);localStorage.setItem("rdss_eng",JSON.stringify(l))}catch(x){}
-selRefresh();say("Engineer added");showEng()};
+else if(a==="sv"){
+  var oldRole=e.role;
+  e.role=$("ed_r").value;e.status=$("ed_s").value;e.d=$("ed_d").value.trim();e.m=$("ed_m").value.trim();e.e=$("ed_e").value.trim();
+  ENG_OV[e.n]={d:e.d,m:e.m,e:e.e};try{localStorage.setItem("rdss_eng_ov",JSON.stringify(ENG_OV))}catch(x){}
+  if(window.__postSheet)window.__postSheet({action:"updateEngineer",name:e.n,role:oldRole,newRole:e.role,status:e.status,designation:e.d,mobile:e.m,email:e.e});
+  engEdit=-1;selRefresh();say("Engineer details saved to sheet");showEng();
+}
+else if(a==="sp"){
+  var p=prompt("Set a new password for "+e.n+" (minimum 6 characters):");if(p===null)return;
+  if(p.length<6){alert("Password must be at least 6 characters.");return}
+  var o=pwAll();o[e.n]=p;pwSave(o);e.pw=p;
+  (XD.engRows||[]).forEach(function(x){if(x.n===e.n)x.pw=p});
+  if(window.__postSheet)window.__postSheet({action:"updatePassword",name:e.n,password:p});
+  say("Password updated in sheet");showEng();
+}
+else if(a==="rp"){
+  if(confirm("Reset password for "+e.n+"?\nThe engineer will be asked to create a new password at next login.")){
+    var o2=pwAll();delete o2[e.n];pwSave(o2);e.pw="";
+    (XD.engRows||[]).forEach(function(x){if(x.n===e.n)x.pw=""});
+    if(window.__postSheet)window.__postSheet({action:"updatePassword",name:e.n,password:""});
+    say("Password reset in sheet");showEng();
+  }
+}};
+$("aa").onclick=function(){
+  var n=$("an").value.replace(/\s+/g," ").trim(),r=$("ar").value,pwNew=$("ap").value.trim();
+  if(!n){alert("Please enter the engineer's name.");return}
+  var listNow=engListForOwner();
+  if(listNow.some(function(e){return e.n.toLowerCase()===n.toLowerCase()&&String(e.role||"SITE").toUpperCase()===r})){alert("This engineer already exists for role "+r+".");return}
+  var ne={uid:"",n:n,d:$("ad").value.trim(),m:$("am").value.trim(),e:$("ae").value.trim(),role:r,status:"Active",pw:pwNew,lastLogin:""};
+  if(!XD.eng.some(function(x){return x.n.toLowerCase()===n.toLowerCase()}))XD.eng.push(ne);
+  XD.engRows=XD.engRows||[];XD.engRows.push(ne);
+  if(pwNew){var o=pwAll();o[n]=pwNew;pwSave(o)}
+  if(window.__undel)__undel(ne.n);
+  if(window.__postSheet)window.__postSheet({action:"registerEngineer",name:ne.n,designation:ne.d,mobile:ne.m,email:ne.e,role:ne.role,status:"Active",password:pwNew});
+  selRefresh();say("Engineer added to sheet");showEng();
+};
 window.scrollTo(0,0)}
+window.__refreshUI=function(){
+  try{
+    if(window.__fillLoginSel)window.__fillLoginSel();
+    selRefresh();
+    if(view==="home"&&typeof dashHome==="function")dashHome();
+    else if(view==="dash"||view==="trash")fill();
+    else if(view==="eng")showEng();
+  }catch(e){}
+};
 
 /* ===== Testing Witness module (own storage key rdss_tw; sampling data untouched) ===== */
 var TWK="rdss_tw",TH=[],TE=null,tdirty=false,TR=[],TLABS=[],
@@ -622,48 +759,223 @@ wrap.style.display="none";if(CU)APP.in();
 <button id="cloudb" type="button">&#8635; Sync</button>
 <script>
 (function(){
-/* ===== SET THESE TWO ===== */
-var SHEET_ID="1ecnpxaZS1AkmOflNfl203bNXTbwgmdrq653UIhvRbZY";   /* Google Sheet ID: the long text between /d/ and /edit in the sheet link. Sheet must be shared "Anyone with the link: Viewer" */
-var CLOUD_URL="https://script.google.com/macros/s/AKfycbw3ADMMmofUM_UXKfafv4aEpNb-877rOwX-GrXHYKfhSnP-_oadaUnRX7SLNSf0fCMV/exec"; /* Apps Script /exec URL (Code.gs) - saves witnesses */
-/* ========================= */
-var LS=localStorage,last={},b=document.getElementById("cloudb");
+var SHEET_ID="1ecnpxaZS1AkmOflNfl203bNXTbwgmdrq653UIhvRbZY";
+var CLOUD_URL=window.SHEET_URL||"https://script.google.com/macros/s/AKfycbxMeFHhEEhvNPLXH7CMMH2Lv-ncHxZLVykjwWfIQ9W7Taa6Tr6zGEOK2pGlvuqd-diw6g/exec";
+var LS=localStorage,b=document.getElementById("cloudb");
 function rd(k,d){try{return JSON.parse(LS.getItem(k)||d)}catch(e){return JSON.parse(d)}}
 function tx(v){return String(v==null?"":v).replace(/\s+/g," ").trim()}
 function uq(a){var s={};return a.filter(function(x){if(!x||s[x])return false;s[x]=1;return true})}
+function dmy2iso(v){v=tx(v);var m=/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/.exec(v);if(!m)return v;return m[3]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2)}
 function csv(t){var r=[],w=[],c="",q=false,i,h;for(i=0;i<t.length;i++){h=t[i];if(q){if(h=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=h}else if(h=='"')q=true;else if(h==","){w.push(c);c=""}else if(h=="\n"){w.push(c);r.push(w);w=[];c=""}else if(h!="\r")c+=h}w.push(c);r.push(w);return r}
 function gv(n,opt){return fetch("https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&headers=0&sheet="+encodeURIComponent(n)).then(function(r){if(!r.ok)throw new Error(n);return r.text()}).then(csv).catch(function(e){if(opt)return[];throw e})}
-function gLists(){return Promise.all([gv("TKC_List"),gv("Material_List"),gv("Manufacturer_List"),gv("NABL_Details"),gv("Engineer_Details"),gv("IS_Standards",1)]).then(function(a){
-var tk=a[0],discom={},c,r,j,i;for(c=0;c<tk[0].length;c+=3){var n=tx(tk[0][c]);if(!n)continue;var T=[],D=[];for(r=2;r<tk.length;r++){T.push(tx(tk[r][c]));D.push(tx(tk[r][c+1]))}discom[n]={tkc:uq(T),dist:uq(D)}}
-var mt=a[1],cat={};for(j=0;j<mt[0].length;j++){var k=tx(mt[0][j]);if(!k)continue;var m=[];for(i=1;i<mt.length;i++)m.push(tx(mt[i][j]));cat[k]=uq(m)}
-var mfr=uq(a[2].slice(1).map(function(x){return tx(x[0])}));
-var labs=[];a[3].slice(1).forEach(function(x){if(!tx(x[0]))return;labs.push({name:tx(x[0]),addr:tx(x[1]),contact:tx(x[2]),cert:tx(x[4])+" ("+tx(x[5])+")",validity:tx(x[6]).replace("Yrs.","Years")})});
-var eng=[],seen={};a[4].slice(2).forEach(function(x){[[0,1,2,3],[5,6,7,8]].forEach(function(q){var n=tx(x[q[0]]);if(!n||seen[n])return;seen[n]=1;eng.push({n:n,d:tx(x[q[1]]),m:tx(x[q[2]]),e:tx(x[q[3]]).replace(/\s/g,"")})})});
-var is=a[5].slice(1).filter(function(x){return tx(x[2])}).map(function(x){return{c:tx(x[0]),k:tx(x[1]),s:tx(x[2])}});
-var site=[],lab=[];a[4].slice(2).forEach(function(x){if(tx(x[0]))site.push(tx(x[0]));if(tx(x[5]))lab.push(tx(x[5]))});return{discom:discom,cat:cat,mfr:mfr,labs:labs,eng:eng,is:is,site:uq(site),lab:uq(lab)}})}
-function sk(x){return"S|"+(x.d&&x.d.wid||x.o+"|"+x.u)}
-function tk(x){var d=x.d||{},v=d.v||{};return"T|"+x.o+"|"+(d.wid||"")+"|"+(v.refno||"")+"|"+(d.smp||"")}
-function items(){var o=[];rd("rdss_h","[]").forEach(function(x){o.push({key:sk(x),type:"S",owner:x.o,updated:x.u||0,json:JSON.stringify(x)})});
-rd("rdss_tw","[]").forEach(function(x){o.push({key:tk(x),type:"T",owner:x.o,updated:x.u||0,json:JSON.stringify(x)})});
-var p=rd("rdss_pw","{}");Object.keys(p).forEach(function(n){o.push({key:"P|"+n,type:"P",owner:n,updated:0,json:JSON.stringify({h:p[n]})})});return o}
-function push(){var c=items().filter(function(i){return last[i.key]!==i.json});if(!c.length||!CLOUD_URL)return;
-fetch(CLOUD_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"w",items:c})}).then(function(){c.forEach(function(i){last[i.key]=i.json})}).catch(function(){})}
-function pull(first){var t=new Date().toTimeString().slice(0,5);
-return Promise.all([CLOUD_URL?fetch(CLOUD_URL+"?action=all").then(function(r){return r.json()}).catch(function(){return null}):null,SHEET_ID?gLists().catch(function(){return null}):null,fetch("data.json?"+Date.now()).then(function(r){return r.json()}).catch(function(){return null})]).then(function(z){var d=z[0],L=z[1]||z[2]||(d&&d.lists),ch=false,msg="";
-if(!L)msg="Lists NOT updated (data.json not found): "+(SHEET_ID?"sheet not readable - share it as 'Anyone with link: Viewer'":"set SHEET_ID in index.html");
-if(!d)msg+=(msg?" | ":"")+"Witness sync off: redeploy Code.gs and set CLOUD_URL";
-if(L){var s=JSON.stringify(L);if(LS.getItem("rdss_master")!==s){LS.setItem("rdss_master",s);ch=true}}
-if(d){var H=rd("rdss_h","[]"),T=rd("rdss_tw","[]"),P=rd("rdss_pw","{}"),hi={},ti={};H.forEach(function(x,i){hi[sk(x)]=i});T.forEach(function(x,i){ti[tk(x)]=i});
-(d.items||[]).forEach(function(it){var x;try{x=JSON.parse(it.json)}catch(e){return}last[it.key]=it.json;
-if(it.type==="P"){if(!P[it.owner]){P[it.owner]=x.h;ch=true}return}
-var A=it.type==="S"?H:T,ix=it.type==="S"?hi:ti,i=ix[it.key];
-if(i==null){A.push(x);ch=true}else if((x.u||0)>(A[i].u||0)){A[i]=x;ch=true}});
-if(ch){LS.setItem("rdss_h",JSON.stringify(H));LS.setItem("rdss_tw",JSON.stringify(T));LS.setItem("rdss_pw",JSON.stringify(P))}}
-b.title=msg||"Synced "+t;
-if(ch&&first&&!sessionStorage.getItem("rdss_boot")){sessionStorage.setItem("rdss_boot","1");location.reload();return}
-sessionStorage.setItem("rdss_boot","1");
-b.innerHTML=msg?"&#9888; "+msg:(ch?"&#8635; New data - tap to refresh":"&#10003; Synced "+t)})}
-b.onclick=function(){push();pull(false).then(function(){setTimeout(function(){location.reload()},600)})};
-pull(true).then(push);setInterval(function(){push();pull(false)},45000)})();
+
+function parseEngTable(rows){
+  if(!rows||rows.length<2)return{owners:[],engRows:[],eng:[],site:[],lab:[]};
+  var hdr=rows[0].map(function(h){return tx(h).toLowerCase()});
+  var ix=function(names){for(var i=0;i<names.length;i++){var k=hdr.indexOf(names[i]);if(k>-1)return k}return -1};
+  var cUid=ix(["user id","userid"]),cName=ix(["engineer name","name"]),cDes=ix(["designation"]),cMob=ix(["mobile no.","mobile"]),cMail=ix(["e-mail id","email","e-mail"]),cRole=ix(["role"]),cStat=ix(["status"]),cPw=ix(["password"]),cLog=ix(["last login"]);
+  var owners=[],engRows=[],eng=[],seen={},site=[],lab=[];
+  for(var i=1;i<rows.length;i++){
+    var r=rows[i],nm=cName>-1?tx(r[cName]):"";
+    if(!nm)continue;
+    var role=(cRole>-1?tx(r[cRole]):"SITE").toUpperCase()||"SITE";
+    var stat=(cStat>-1?tx(r[cStat]):"Active")||"Active";
+    var pw=cPw>-1?tx(r[cPw]):"";
+    var item={uid:cUid>-1?tx(r[cUid]):"",n:nm,d:cDes>-1?tx(r[cDes]):"",m:cMob>-1?tx(r[cMob]):"",e:(cMail>-1?tx(r[cMail]):"").replace(/\s/g,""),role:role,status:stat,pw:pw,lastLogin:cLog>-1?tx(r[cLog]):""};
+    if(role==="OWNER"){
+      owners.push({uid:item.uid,username:item.n,password:item.pw,status:item.status,mobile:item.m,email:item.e});
+    }else{
+      engRows.push(item);
+      var k=nm.toLowerCase();
+      if(!seen[k]){seen[k]=1;eng.push(item)}
+      if(stat.toLowerCase()==="active"){
+        if(role==="SITE"||role==="BOTH")site.push(nm);
+        if(role==="LAB"||role==="BOTH")lab.push(nm);
+      }
+    }
+  }
+  return{owners:owners,engRows:engRows,eng:eng,site:uq(site),lab:uq(lab)};
+}
+
+function gLists(){
+  return Promise.all([gv("TKC_List"),gv("Material_List"),gv("Manufacturer_List"),gv("NABL_Details"),gv("Engineer_Details"),gv("IS_Standards",1)]).then(function(a){
+    var tk=a[0],discom={},c,r,j,i;
+    for(c=0;c<tk[0].length;c+=3){var n=tx(tk[0][c]);if(!n)continue;var T=[],D=[];for(r=2;r<tk.length;r++){T.push(tx(tk[r][c]));D.push(tx(tk[r][c+1]))}discom[n]={tkc:uq(T),dist:uq(D)}}
+    var mt=a[1],cat={};for(j=0;j<mt[0].length;j++){var k=tx(mt[0][j]);if(!k)continue;var m=[];for(i=1;i<mt.length;i++)m.push(tx(mt[i][j]));cat[k]=uq(m)}
+    var mfr=uq(a[2].slice(1).map(function(x){return tx(x[0])}));
+    var labs=[];a[3].slice(1).forEach(function(x){if(!tx(x[0]))return;labs.push({name:tx(x[0]),addr:tx(x[1]),contact:tx(x[2]),cert:tx(x[4])+" ("+tx(x[5])+")",validity:tx(x[6]).replace("Yrs.","Years")})});
+    var ep=parseEngTable(a[4]);
+    var is=a[5].slice(1).filter(function(x){return tx(x[2])}).map(function(x){return{c:tx(x[0]),k:tx(x[1]),s:tx(x[2])}});
+    return{discom:discom,cat:cat,mfr:mfr,labs:labs,eng:ep.eng,engRows:ep.engRows,owners:ep.owners,is:is,site:ep.site,lab:ep.lab};
+  });
+}
+
+function mapSheetWitness(r){
+  var get=function(k){return tx(r[k]||"")};
+  var getPrefix=function(p){
+    if(r[p]!==undefined)return tx(r[p]);
+    var ks=Object.keys(r);
+    for(var i=0;i<ks.length;i++){if(ks[i].indexOf(p)===0)return tx(r[ks[i]])}
+    return "";
+  };
+  var refRaw=get("Inspection Call Lr. No.").replace(/^REC\/RDSS\/QAD\/TPQMA\/FMQI\//i,"");
+  var d={
+    wid:get("Witness ID"),
+    ref:refRaw,
+    idate:dmy2iso(get("Inspection Call Date")),
+    f1:dmy2iso(getPrefix("1. Date of Sampling")),
+    f2:getPrefix("2. Name of DISCOM"),
+    f3:getPrefix("3. Name of REC-TPQMA"),
+    f4:getPrefix("4. Name of District"),
+    f5:getPrefix("5. Name of Turnkey Contractor"),
+    f6:getPrefix("6. Name of the Manufacturer"),
+    f7:getPrefix("7. Store Address"),
+    f8:getPrefix("8. Specification of Material"),
+    f9:getPrefix("9. Dispatch Instruction Number"),
+    f9d:dmy2iso(get("Dispatch Instruction Date")),
+    f10:getPrefix("10. Lot Number"),
+    f11:getPrefix("11. Lot Size in above lot"),
+    f12:getPrefix("12. Lot Size in above District"),
+    f13:getPrefix("13. Whether DISCOM"),
+    f14:getPrefix("14. Whether TPQMA"),
+    f15:getPrefix("15. All the Unique Identification"),
+    f16:getPrefix("16. Unique ID of First Sample"),
+    f17:getPrefix("17. Unique ID of Second Sample"),
+    f18a:get("18. First Sample Seal - i) Paper Seal"),
+    f18b:get("18. First Sample Seal - ii) Polycarbonate Seal"),
+    f18c:get("18. First Sample Seal - iii) High Security Seal"),
+    f18d:get("18. First Sample Seal - iv) Discom Seal"),
+    f19a:get("19. Second Sample Seal - i) Paper Seal"),
+    f19b:get("19. Second Sample Seal - ii) Polycarbonate Seal"),
+    f19c:get("19. Second Sample Seal - iii) High Security Seal"),
+    f19d:get("19. Second Sample Seal - iv) Discom Seal"),
+    dpr:get("Manufacturer present")||"Present",
+    anm:get("REC-TPQMA - Name of Official"),
+    ads:get("REC-TPQMA - Designation"),
+    amb:get("REC-TPQMA - Mobile Number"),
+    aem:get("REC-TPQMA - E-mail Address"),
+    bnm:get("DISCOM - Name of Official"),
+    bds:get("DISCOM - Designation"),
+    bmb:get("DISCOM - Mobile Number"),
+    bem:get("DISCOM - E-mail Address"),
+    cnm:get("TKC - Name of Official"),
+    cds:get("TKC - Designation"),
+    cmb:get("TKC - Mobile Number"),
+    cem:get("TKC - E-mail Address"),
+    dnm:get("Manufacturer/Suppliers - Name of Official"),
+    dds:get("Manufacturer/Suppliers - Designation"),
+    dmb:get("Manufacturer/Suppliers - Mobile Number"),
+    dem:get("Manufacturer/Suppliers - E-mail Address")
+  };
+  var savedAt=get("Saved at");
+  var engName=get("Site Engineer")||d.anm||"Unknown";
+  var ts=Date.parse(savedAt);
+  if(isNaN(ts))ts=Date.now();
+  return{t:savedAt+" | Lot "+(d.f10||"-")+" | "+(d.f4||"-"),o:engName,u:ts,d:d};
+}
+
+function applyEngineers(engRows,owners){
+  if(Array.isArray(owners)&&owners.length){
+    window.__OWNERS=owners;
+    if(owners[0]&&owners[0].username)OWNER=owners[0].username;
+  }
+  if(Array.isArray(engRows)&&engRows.length){
+    var seen={},uniqEng=[],site=[],lab=[],pwMap=rd("rdss_pw","{}");
+    engRows.forEach(function(e){
+      var role=String(e.role||"SITE").toUpperCase();
+      var stat=String(e.status||"Active").toLowerCase();
+      var k=String(e.n||"").toLowerCase();
+      if(!k)return;
+      if(!seen[k]){seen[k]=1;uniqEng.push(e)}
+      if(e.pw)pwMap[e.n]=e.pw;
+      if(stat==="active"){
+        if(role==="SITE"||role==="BOTH")site.push(e.n);
+        if(role==="LAB"||role==="BOTH")lab.push(e.n);
+      }
+    });
+    XD.engRows=engRows;
+    XD.eng=uniqEng;
+    XD.siteN=uq(site);
+    XD.labN=uq(lab);
+    try{LS.setItem("rdss_pw",JSON.stringify(pwMap))}catch(x){}
+    // If a non-owner engineer is logged in and was deactivated or role removed, force logout
+    if(CU&&CU!==OWNER&&window.__canLogin){
+      var activeRole=LS.getItem("rdss_role")||window.__role||"site";
+      var chk=window.__canLogin(CU,activeRole);
+      if(!chk.ok&&window.RDSS_LOGOUT){
+        alert(chk.reason||"Your access was updated by Owner. Please log in again.");
+        window.RDSS_LOGOUT();
+      }
+    }
+  }
+}
+
+function mergeWitnesses(sheetRows){
+  if(!Array.isArray(sheetRows))return false;
+  var byWid={},byKey={},changed=false;
+  H.forEach(function(x,i){
+    if(x.d&&x.d.wid)byWid[x.d.wid]=i;
+    byKey[(x.o||"")+"|"+((x.d&&x.d.ref)||"")+"|"+((x.d&&x.d.f10)||"")]=i;
+  });
+  sheetRows.forEach(function(r){
+    var item=mapSheetWitness(r);
+    if(!item.d.wid&&!item.d.ref&&!item.d.f10)return;
+    var idx=(item.d.wid&&byWid[item.d.wid]!=null)?byWid[item.d.wid]:byKey[(item.o||"")+"|"+(item.d.ref||"")+"|"+(item.d.f10||"")];
+    if(idx==null){
+      H.unshift(item);
+      if(item.d.wid)byWid[item.d.wid]=0;
+      changed=true;
+    }else if(!H[idx].del){
+      var cur=JSON.stringify(H[idx].d),nxt=JSON.stringify(item.d);
+      if(cur!==nxt||H[idx].o!==item.o){
+        H[idx].d=item.d;H[idx].o=item.o;H[idx].t=item.t;H[idx].u=item.u;
+        changed=true;
+      }
+    }
+  });
+  if(changed){try{LS.setItem("rdss_h",JSON.stringify(H))}catch(e){}}
+  return changed;
+}
+
+function pull(){
+  var t=new Date().toTimeString().slice(0,5);
+  return Promise.all([
+    CLOUD_URL?fetch(CLOUD_URL+"?action=init&t="+Date.now()).then(function(r){return r.json()}).catch(function(){return null}):null,
+    SHEET_ID?gLists().catch(function(){return null}):null
+  ]).then(function(z){
+    var d=z[0],L=z[1],msg="";
+    if(L){
+      if(L.discom&&Object.keys(L.discom).length)XD.discom=L.discom;
+      if(L.cat&&Object.keys(L.cat).length){XD.cat=L.cat;XD.mat=[].concat.apply([],Object.keys(L.cat).map(function(k){return L.cat[k]}))}
+      if(L.mfr&&L.mfr.length)XD.mfr=L.mfr;
+      if(L.labs&&L.labs.length)window.__MLABS=L.labs;
+      if(L.is&&L.is.length)window.__MIS=L.is;
+    }
+    if(d&&d.ok){
+      applyEngineers(d.engineers||[],d.owners||[]);
+      mergeWitnesses(d.witnesses||[]);
+      var masterObj=L||{};
+      masterObj.eng=XD.eng;masterObj.engRows=XD.engRows;masterObj.owners=window.__OWNERS;masterObj.site=XD.siteN;masterObj.lab=XD.labN;
+      try{LS.setItem("rdss_master",JSON.stringify(masterObj))}catch(e){}
+    }else if(L){
+      applyEngineers(L.engRows||[],L.owners||[]);
+      try{LS.setItem("rdss_master",JSON.stringify(L))}catch(e){}
+      msg="Apps Script sync offline - redeploy Code.gs";
+    }else{
+      msg="Sheet sync offline";
+    }
+    if(window.__refreshUI)window.__refreshUI();
+    if(b){
+      b.title=msg||"Synced "+t;
+      b.innerHTML=msg?"&#9888; "+msg:"&#10003; Synced "+t;
+    }
+  });
+}
+
+if(b)b.onclick=function(){b.innerHTML="&#8635; Syncing...";pull()};
+pull();
+setInterval(pull,45000);
+})();
 </script><style id="glass">
 .card{border-top:3px solid #8b5cf6!important;position:relative}.card i{position:absolute;right:14px;top:12px;font-style:normal;font-weight:700;opacity:.5;font-size:20px}.card b{font-size:30px}
 .dhero{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}.dhero h2{margin:0}.dbtn{display:flex;gap:8px;flex-wrap:wrap}

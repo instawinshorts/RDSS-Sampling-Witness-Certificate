@@ -626,6 +626,7 @@ window.__refreshUI=function(){
     if(view==="home"&&typeof dashHome==="function")dashHome();
     else if(view==="dash"||view==="trash")fill();
     else if(view==="eng")showEng();
+    else if(view==="twl"&&typeof tFill==="function")tFill();
   }catch(e){}
 };
 
@@ -651,10 +652,12 @@ function tmap(d){var dt=function(v){return fd(v).replace(/-/g,".")},sp=function(
 return{id:RP+rn(d.ref),date:dt(d.idate),discom:d.f2,tpqma:d.f3,district:d.f4,tkc:d.f5,mfr:d.f6,store:d.f7,spec:d.f8,dispatch:(d.f9||"")+(d.f9d?" Dated : "+fd(d.f9d):""),lot:d.f10,lotsize:d.f11,distsize:d.f12,uids:d.f15,s1:sp("f18","f16"),s2:sp("f19","f17")}}
 /* TPQMA engineer dropdown (Testing Witness signature table, column 1) */
 function tEngList(){var rows=(XD.engRows&&XD.engRows.length)?XD.engRows:(XD.eng||[]),seen={},out=[];rows.forEach(function(e){var k=String(e.n||"").trim().toLowerCase();if(!k||seen[k])return;if(String(e.status||"Active").toLowerCase()!=="active")return;seen[k]=1;out.push(e)});return out}
+function tEmb(){if(tEmb.c)return tEmb.c;var r=[];try{r=(JSON.parse(window.__EMB||"{}").eng)||[]}catch(e){}return tEmb.c=r}
+function tEngInfo(n){var k=String(n||"").trim().toLowerCase(),o={n:"",d:"",m:"",e:""};if(!k)return o;[XD.engRows||[],XD.eng||[],tEmb()].forEach(function(L){L.forEach(function(x){if(String(x.n||"").trim().toLowerCase()!==k)return;["n","d","m","e"].forEach(function(f){if(!o[f]&&x[f])o[f]=String(x[f]).trim()})})});return o}
 function tEngFind(n){n=String(n||"").trim().toLowerCase();if(!n)return null;var L=tEngList();for(var i=0;i<L.length;i++)if(String(L[i].n).trim().toLowerCase()===n)return L[i];return null}
 function tEngOpts(sel){return'<option value="">\u2014 Select TPQMA engineer \u2014</option>'+tEngList().map(function(e){return'<option value="'+esc(e.n)+'"'+(e.n===sel?" selected":"")+'>'+esc(e.n)+'</option>'}).join("")}
 function tEnsureOpt(n){var s=tg("nm1");if(!s||!n)return;for(var i=0;i<s.options.length;i++)if(s.options[i].value===n)return;var o=document.createElement("option");o.value=n;o.textContent=n;s.appendChild(o)}
-function tEngPick(n,fb){var s=tg("nm1");if(!s)return;fb=fb||{};var g=tEngFind(n)||{};if(n)tEnsureOpt(n);s.value=n||"";tg("ds1").value=n?(g.d||fb.d||""):"";tg("mb1").value=n?(g.m||fb.m||""):"";tg("em1").value=n?(g.e||fb.e||""):""}
+function tEngPick(n,fb){var s=tg("nm1");if(!s)return;fb=fb||{};var g=tEngInfo(n);if(n)tEnsureOpt(n);s.value=n||"";tg("ds1").value=n?(g.d||fb.d||""):"";tg("mb1").value=n?(g.m||fb.m||""):"";tg("em1").value=n?(g.e||fb.e||""):""}
 function tDefEng(d){d=d||{};var g=tEngFind(CU)||(typeof eng==="function"?eng(CU):null);if(g&&g.n)return{n:g.n,f:{d:g.d,m:g.m,e:g.e}};return{n:d.anm||"",f:{d:d.ads,m:d.amb,e:d.aem}}}
 function tRefreshNm1(){var s=tg("nm1");if(!s)return;var cur=s.value;s.innerHTML=tEngOpts(cur);if(cur)tEnsureOpt(cur);s.value=cur}
 function tBuild(){
@@ -710,9 +713,20 @@ o["16. Sample in good condition at lab"]=v.q16||"";o["17. Seals intact vs geo-ta
 [["a","TPQMA polycarbonate seal no. matching"],["b","DISCOM polycarbonate seal no. matching"],["c","Sampling witness details matching"],["d","Paper seal signatures matching"]].forEach(function(z){o["18"+z[0]+") "+z[1]]=v["q18"+z[0]]||"";o["18"+z[0]+") Comment"]=v["c18"+z[0]]||""});
 o["Indian Standard"]=v.is||"";
 [["REC-TPQMA",1],["NABL Lab",2],["DISCOM",3],["Turnkey Contractor",4]].forEach(function(c){[["nm","Name"],["ds","Designation"],["mb","Mobile"],["em","E-mail"]].forEach(function(r){o[c[0]+" - "+r[1]]=v[r[0]+c[1]]||""})});
+o["Updated (ms)"]=x.u||Date.now();o["Data JSON"]=JSON.stringify(d);
 return o}
 function tSync(x){if(!x||!window.SHEET_URL)return;try{fetch(window.SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"saveTesting",sheet:TSHEET,key:"Testing ID",row:tPayload(x)})}).catch(function(){})}catch(e){}}
-function tSyncDel(x){if(!x||!x.d||!x.d.tid||!window.SHEET_URL)return;try{fetch(window.SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"deleteTesting",sheet:TSHEET,key:"Testing ID",id:x.d.tid})}).catch(function(){})}catch(e){}}
+function tMerge(rows){if(!Array.isArray(rows))return false;var changed=false,seen={},del={};try{del=JSON.parse(localStorage.getItem("rdss_tw_del")||"{}")}catch(e){}
+rows.forEach(function(r){var id=r["Testing ID"];if(!id)return;seen[id]=1;if(del[id])return;var d;try{d=JSON.parse(r["Data JSON"]||"")}catch(e){return}if(!d||!d.v)return;d.tid=id;var u=+r["Updated (ms)"]||0,o=r["Site Engineer"]||"",ix=-1;
+TH.forEach(function(x,i){if(x.d&&x.d.tid===id)ix=i});
+if(ix<0){TH.push({t:(r["Saved at"]||"")+" | "+(d.v.refno||"-"),o:o,u:u||Date.now(),d:d,sy:1});changed=true}
+else{var x=TH[ix];x.sy=1;if(u>(x.u||0)){x.d=d;x.o=o||x.o;x.u=u;x.t=(r["Saved at"]||"")+" | "+(d.v.refno||"-");changed=true}}});
+TH=TH.filter(function(x){if(x.d&&x.d.tid&&x.sy&&!seen[x.d.tid]){changed=true;return false}return true});
+TH.forEach(function(x){if(!x.d)return;if(!x.d.tid){x.d.tid="TW-"+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();changed=true}
+var inSheet=seen[x.d.tid],mine=isO()||x.o===CU;if(!mine)return;if(!inSheet&&!x.sy)tSync(x);else if(inSheet&&(x.u||0)>(function(){var v=0;rows.forEach(function(r){if(r["Testing ID"]===x.d.tid)v=+r["Updated (ms)"]||0});return v})())tSync(x)});
+if(changed)tPersist();return changed}
+window.__mergeTestings=tMerge;
+function tSyncDel(x){if(!x||!x.d||!x.d.tid)return;try{var dl={};try{dl=JSON.parse(localStorage.getItem("rdss_tw_del")||"{}")}catch(e){}dl[x.d.tid]=1;localStorage.setItem("rdss_tw_del",JSON.stringify(dl))}catch(e){}if(!window.SHEET_URL)return;try{fetch(window.SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"deleteTesting",sheet:TSHEET,key:"Testing ID",id:x.d.tid})}).catch(function(){})}catch(e){}}
 function tSave(){var v={};twe.querySelectorAll(".sheet input,.sheet textarea,.sheet select").forEach(function(e){v[e.id.slice(3)]=e.value});
 var x=TR[tg("refSel").value],l=TL()[tg("labSel").value],d={smp:tg("smpSel").value,lab:l?l.name:"",tdate:tg("tdate").value,wid:x&&x.d.wid||"",tid:(TE&&TE.d&&TE.d.tid)||("TW-"+Date.now().toString(36).toUpperCase()),v:v},t=new Date().toLocaleString()+" | "+(v.refno||"-");
 if(TE&&TH.indexOf(TE)>-1){TE.d=d;TE.t=t;TE.u=Date.now()}else{TE={t:t,o:CU,u:Date.now(),d:d};TH.unshift(TE)}
@@ -804,11 +818,15 @@ function dmy2iso(v){v=tx(v);var m=/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/.exec(v
 function csv(t){var r=[],w=[],c="",q=false,i,h;for(i=0;i<t.length;i++){h=t[i];if(q){if(h=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=h}else if(h=='"')q=true;else if(h==","){w.push(c);c=""}else if(h=="\n"){w.push(c);r.push(w);w=[];c=""}else if(h!="\r")c+=h}w.push(c);r.push(w);return r}
 function gv(n,opt){return fetch("https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&headers=0&sheet="+encodeURIComponent(n)).then(function(r){if(!r.ok)throw new Error(n);return r.text()}).then(csv).catch(function(e){if(opt)return[];throw e})}
 
+function fixNum(v){v=tx(v);if(/^\d+(\.\d+)?e\+?\d+$/i.test(v))return String(Math.round(Number(v)));if(/^\d{1,3}(,\d{3})+$/.test(v))return v.replace(/,/g,"");return v.replace(/\.0+$/,"")}
 function parseEngTable(rows){
   if(!rows||rows.length<2)return{owners:[],engRows:[],eng:[],site:[],lab:[]};
   var hdr=rows[0].map(function(h){return tx(h).toLowerCase()});
   var ix=function(names){for(var i=0;i<names.length;i++){var k=hdr.indexOf(names[i]);if(k>-1)return k}return -1};
-  var cUid=ix(["user id","userid"]),cName=ix(["engineer name","name"]),cDes=ix(["designation"]),cMob=ix(["mobile no.","mobile"]),cMail=ix(["e-mail id","email","e-mail"]),cRole=ix(["role"]),cStat=ix(["status"]),cPw=ix(["password"]),cLog=ix(["last login"]);
+  var cUid=ix(["user id","userid"]),cName=ix(["engineer name","name"]),cDes=ix(["designation"]),cMob=ix(["mobile no.","mobile no","mobile number","mobile","phone no.","phone"]),cMail=ix(["e-mail id","email id","email","e-mail"]),cRole=ix(["role"]),cStat=ix(["status"]),cPw=ix(["password"]),cLog=ix(["last login"]);
+  /* Engineer_Details layout: A User ID | B Engineer Name | C Designation | D Mobile No. | E E-Mail ID | F Role | G Status | H Password | I Last Login.
+     Google drops the header text of all-number columns (like Mobile No.), so fall back to the column position when its header is blank. */
+  [["cUid",0],["cName",1],["cDes",2],["cMob",3],["cMail",4],["cRole",5],["cStat",6],["cPw",7],["cLog",8]].forEach(function(z){var cur={cUid:cUid,cName:cName,cDes:cDes,cMob:cMob,cMail:cMail,cRole:cRole,cStat:cStat,cPw:cPw,cLog:cLog}[z[0]];if(cur<0&&hdr.length>z[1]&&!hdr[z[1]]){if(z[0]==="cUid")cUid=z[1];else if(z[0]==="cName")cName=z[1];else if(z[0]==="cDes")cDes=z[1];else if(z[0]==="cMob")cMob=z[1];else if(z[0]==="cMail")cMail=z[1];else if(z[0]==="cRole")cRole=z[1];else if(z[0]==="cStat")cStat=z[1];else if(z[0]==="cPw")cPw=z[1];else cLog=z[1]}});
   var owners=[],engRows=[],eng=[],seen={},site=[],lab=[];
   for(var i=1;i<rows.length;i++){
     var r=rows[i],nm=cName>-1?tx(r[cName]):"";
@@ -816,7 +834,7 @@ function parseEngTable(rows){
     var role=(cRole>-1?tx(r[cRole]):"SITE").toUpperCase()||"SITE";
     var stat=(cStat>-1?tx(r[cStat]):"Active")||"Active";
     var pw=cPw>-1?tx(r[cPw]):"";
-    var item={uid:cUid>-1?tx(r[cUid]):"",n:nm,d:cDes>-1?tx(r[cDes]):"",m:cMob>-1?tx(r[cMob]):"",e:(cMail>-1?tx(r[cMail]):"").replace(/\s/g,""),role:role,status:stat,pw:pw,lastLogin:cLog>-1?tx(r[cLog]):""};
+    var item={uid:cUid>-1?tx(r[cUid]):"",n:nm,d:cDes>-1?tx(r[cDes]):"",m:cMob>-1?fixNum(r[cMob]):"",e:(cMail>-1?tx(r[cMail]):"").replace(/\s/g,""),role:role,status:stat,pw:pw,lastLogin:cLog>-1?tx(r[cLog]):""};
     if(role==="OWNER"){
       owners.push({uid:item.uid,username:item.n,password:item.pw,status:item.status,mobile:item.m,email:item.e});
     }else{
@@ -988,7 +1006,7 @@ function pull(){
     }
     if(d&&d.ok){
       applyEngineers(d.engineers||[],d.owners||[]);
-      mergeWitnesses(d.witnesses||[]);
+      mergeWitnesses(d.witnesses||[]);try{if(window.__mergeTestings)window.__mergeTestings(d.testings)}catch(e){}
       var masterObj=L||{};
       masterObj.eng=XD.eng;masterObj.engRows=XD.engRows;masterObj.owners=window.__OWNERS;masterObj.site=XD.siteN;masterObj.lab=XD.labN;
       try{LS.setItem("rdss_master",JSON.stringify(masterObj))}catch(e){}
@@ -1031,6 +1049,9 @@ setInterval(pull,45000);
 #lg .ltabs{display:flex;gap:6px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);border-radius:30px;padding:4px;margin:0 auto 12px;width:max-content}
 #lg .ltabs button{background:transparent!important;border:0!important;color:#cfcfe0!important;padding:7px 18px;border-radius:24px;font:600 12px Poppins,"Segoe UI",sans-serif;cursor:pointer}#lg .ltabs button.on{background:linear-gradient(90deg,#7c3aed,#ec4899)!important;color:#fff!important}
 @media print{#twv .sheet textarea.cm:placeholder-shown{display:none}}
+#twv .sheet td,#twv .sheet th{vertical-align:middle;text-align:left}
+#twv .sheet td.n,#twv .sheet td.q,#twv .sheet td.sub{text-align:left;vertical-align:middle}
+#twv .sheet td input,#twv .sheet td select,#twv .sheet td textarea{text-align:left}
 #twv .sheet table.sig td,#twv .sheet table.sig th{vertical-align:middle}
 #twv .sheet table.sig td.n{text-align:left;padding-left:8px}
 #twv .sheet table.sig td input,#twv .sheet table.sig td select{text-align:left;height:28px;line-height:28px}

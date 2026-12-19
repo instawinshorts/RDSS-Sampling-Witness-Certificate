@@ -697,10 +697,25 @@ function tNew(){twLeave();leave();TE=null;tBuild();tShow();tg("refSel").value=TR
 function tOpen(x){twLeave();leave();TE=x;var d=x.d;tBuild();tShow();var i=TR.findIndex(function(r){return d.wid&&r.d.wid===d.wid});tg("refSel").value=i>-1?String(i):"";
 tg("smpSel").value=d.smp||"1";var li=TL().findIndex(function(l){return l.name===d.lab});tg("labSel").value=String(li>-1?li:0);tg("tdate").value=d.tdate||"";
 if(d.v&&d.v.nm1)tEnsureOpt(d.v.nm1);Object.keys(d.v||{}).forEach(function(k){var e=tg(k);if(e)e.value=d.v[k]});tSpans();tGrow();tStatus();tdirty=false}
+/* ===== Google Sheet sync for Testing witnesses (sheet: Testing_Data) ===== */
+var TSHEET="Testing_Data";
+function tPayload(x){var d=x.d||{},v=d.v||{},o={};
+o["Testing ID"]=d.tid||"";o["Saved at"]=new Date().toLocaleString();o["Site Engineer"]=x.o||CU||"";o["Sampling Witness ID"]=d.wid||"";o["Sample tested"]="Sample "+(d.smp||"1");o["Testing date"]=d.tdate||"";o["NABL Lab"]=d.lab||"";
+o["REC Inspection Call Lr No."]=v.refno||"";o["Call Lr Date"]=v.refdate||"";
+TC.forEach(function(f,i){o[(i+1)+". "+f[1]]=v[f[0]]||""});
+o["12. Unique ID - First Sealed Sample"]=v.uid1||"";o["13. Unique ID - Second Sealed Sample"]=v.uid2||"";o["14. Sealing details - DISCOM"]=v.sealD||"";o["14. Sealing details - TPQMA"]=v.sealT||"";
+o["15.I Lab name & address"]=v.labAddr||"";o["15.II Lab contact"]=v.labContact||"";o["15.III Lab certificate no. & validity date"]=v.labCert||"";o["15.IV Lab certificate validity"]=v.labVal||"";
+o["16. Sample in good condition at lab"]=v.q16||"";o["17. Seals intact vs geo-tagged photos"]=v.q17||"";o["18. Seals/certificates intact vs photos"]=v.q18||"";
+[["a","TPQMA polycarbonate seal no. matching"],["b","DISCOM polycarbonate seal no. matching"],["c","Sampling witness details matching"],["d","Paper seal signatures matching"]].forEach(function(z){o["18"+z[0]+") "+z[1]]=v["q18"+z[0]]||"";o["18"+z[0]+") Comment"]=v["c18"+z[0]]||""});
+o["Indian Standard"]=v.is||"";
+[["REC-TPQMA",1],["NABL Lab",2],["DISCOM",3],["Turnkey Contractor",4]].forEach(function(c){[["nm","Name"],["ds","Designation"],["mb","Mobile"],["em","E-mail"]].forEach(function(r){o[c[0]+" - "+r[1]]=v[r[0]+c[1]]||""})});
+return o}
+function tSync(x){if(!x||!window.SHEET_URL)return;try{fetch(window.SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"saveTesting",sheet:TSHEET,key:"Testing ID",row:tPayload(x)})}).catch(function(){})}catch(e){}}
+function tSyncDel(x){if(!x||!x.d||!x.d.tid||!window.SHEET_URL)return;try{fetch(window.SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"deleteTesting",sheet:TSHEET,key:"Testing ID",id:x.d.tid})}).catch(function(){})}catch(e){}}
 function tSave(){var v={};twe.querySelectorAll(".sheet input,.sheet textarea,.sheet select").forEach(function(e){v[e.id.slice(3)]=e.value});
-var x=TR[tg("refSel").value],l=TL()[tg("labSel").value],d={smp:tg("smpSel").value,lab:l?l.name:"",tdate:tg("tdate").value,wid:x&&x.d.wid||"",v:v},t=new Date().toLocaleString()+" | "+(v.refno||"-");
+var x=TR[tg("refSel").value],l=TL()[tg("labSel").value],d={smp:tg("smpSel").value,lab:l?l.name:"",tdate:tg("tdate").value,wid:x&&x.d.wid||"",tid:(TE&&TE.d&&TE.d.tid)||("TW-"+Date.now().toString(36).toUpperCase()),v:v},t=new Date().toLocaleString()+" | "+(v.refno||"-");
 if(TE&&TH.indexOf(TE)>-1){TE.d=d;TE.t=t;TE.u=Date.now()}else{TE={t:t,o:CU,u:Date.now(),d:d};TH.unshift(TE)}
-tPersist();tdirty=false;tStatus();say("Testing witness saved")}
+tPersist();tdirty=false;tStatus();tSync(TE);say("Testing witness saved")}
 function twLeave(){if(view==="tw"&&tdirty){if(confirm("You have unsaved changes.\nPress OK to save them, or Cancel to discard them."))tSave()}tdirty=false}
 function tScope0(d){return scope().filter(function(x){return d?x.del:!x.del}).length}
 function tList(){twLeave();leave();view="twl";wrap.style.display="none";twe.style.display="none";var O=isO();
@@ -708,7 +723,7 @@ vd.innerHTML='<h2 class="t">Testing Witnesses</h2><p class="sub">'+(O?"All testi
 vd.style.display="block";setNav();tFill();
 document.getElementById("twq").addEventListener("input",tFill);document.getElementById("twn").onclick=tNew;
 document.getElementById("twb").onclick=function(e){var b=e.target.closest("button");if(!b)return;var i=+b.dataset.i,x=TH[i];if(!x)return;var a=b.dataset.a;
-if(a==="o")tOpen(x);else if(a==="p"){tOpen(x);setTimeout(function(){window.print()},200)}else if(a==="d"&&confirm("Delete this testing witness? This cannot be undone.")){TH.splice(i,1);tPersist();tFill();say("Deleted")}};window.scrollTo(0,0)}
+if(a==="o")tOpen(x);else if(a==="p"){tOpen(x);setTimeout(function(){window.print()},200)}else if(a==="d"&&confirm("Delete this testing witness? This cannot be undone.")){tSyncDel(TH[i]);TH.splice(i,1);tPersist();tFill();say("Deleted")}};window.scrollTo(0,0)}
 function tFill(){var q=(document.getElementById("twq").value||"").toLowerCase().trim(),O=isO(),L=tScope().sort(function(a,b){return(b.u||0)-(a.u||0)}).filter(function(x){var v=x.d.v||{};return!q||[x.o,v.refno,v.district,v.lot,v.spec,x.d.lab,x.d.tdate].join(" ").toLowerCase().indexOf(q)>-1});
 document.getElementById("twb").innerHTML=L.length?L.map(function(x,i){var v=x.d.v||{},ix=TH.indexOf(x);return"<tr><td>"+(i+1)+"</td>"+(O?"<td>"+esx(who(x))+"</td>":"")+"<td>"+esx(v.refno)+"</td><td>"+esx(v.district)+"</td><td>"+esx(v.lot)+"</td><td>"+esx(v.spec)+"</td><td>"+esx(x.d.lab)+"</td><td>"+esx(x.d.tdate)+"</td><td>Sample "+esc(x.d.smp||"1")+"</td><td>"+esc(when(x.u))+'</td><td class="ac"><button data-a="o" data-i="'+ix+'">Open</button><button class="s" data-a="p" data-i="'+ix+'">Print</button><button class="dg" data-a="d" data-i="'+ix+'">Delete</button></td></tr>'}).join(""):'<tr><td colspan="11" class="em">No testing witness yet. Use "+ New Testing Witness".</td></tr>'}
 (function(){var _r=window.__refreshEngineerOptions;window.__refreshEngineerOptions=function(){if(_r)_r.apply(this,arguments);try{tRefreshNm1()}catch(x){}}})();

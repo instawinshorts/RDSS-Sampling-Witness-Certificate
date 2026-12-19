@@ -118,6 +118,13 @@ body #toast{padding:11px 18px;border-left:4px solid #22c55e;border-radius:10px;b
 <style id="lay">body .wrap{display:block;max-width:920px;padding:14px;gap:0}body .panel{width:100%;max-width:100%;margin-bottom:14px;border-top:4px solid #f58220}body .panel h1{color:#035fad}
 body #form{display:grid;grid-template-columns:minmax(170px,38%) 1fr;gap:6px 12px;align-items:center}body #form h2,body #form .g4,body #form #refbox,body #form>div{grid-column:1/-1}body #form label{margin:0}body #form .g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 body .prev{min-width:0;padding:0;background:none;border:0}@media(max-width:700px){body #form{grid-template-columns:1fr}}</style>
+<style id="twp">
+body.twprint #twv .sheet td,body.twprint #twv .sheet th,body.twprint #twv .sheet input,body.twprint #twv .sheet textarea,body.twprint #twv .sheet select,body.twprint #twv .sheet .cert,body.twprint #twv .sheet .photo,body.twprint #twv .sheet .refln,body.twprint #twv .sheet .refln input,body.twprint #twv .sheet .tdl{font-size:9.5pt!important}
+@media print{html,body{height:auto!important;margin:0!important;padding:0!important;overflow:visible!important}
+body.twprint>*:not(#twv):not(script):not(style){display:none!important}
+body.twprint #twv{display:block!important;margin:0!important;padding:0!important;max-width:none!important}
+#twv .sheet:last-child{break-after:avoid!important;page-break-after:avoid!important}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -754,8 +761,8 @@ if(a==="list")tList();else if(a==="save")tSave();else if(a==="print"){tGrow();tS
 else if(a==="saveLab"){var G=function(k){return tg("l_"+k).value.trim()};if(!G("name"))return alert("Enter lab name");TLABS.push({name:G("name"),addr:G("addr"),contact:G("contact"),cert:G("cert"),validity:G("validity")});try{localStorage.setItem("tw_labs",JSON.stringify(TLABS))}catch(x){}tFillLab();tg("labSel").value=String(TL().length-1);tApplyLab();tdirty=true}
 else if(a==="delLab"){var i=+tg("labSel").value;if(i<(window.__MLABS||TLAB0).length)return alert("Built-in lab cannot be deleted");TLABS.splice(i-(window.__MLABS||TLAB0).length,1);try{localStorage.setItem("tw_labs",JSON.stringify(TLABS))}catch(x){}tFillLab();tApplyLab();tdirty=true}});
 function tFit(){var mm=3.7795275591,lim=289*mm;twe.querySelectorAll(".sheet").forEach(function(sh){var st=sh.style;st.zoom="";var o=st.cssText;st.width="210mm";st.boxSizing="border-box";st.padding="14mm 10mm 4mm";st.height="auto";st.border="0";var n=sh.scrollHeight;st.cssText=o;if(n>lim)st.zoom=(lim/n*0.97).toFixed(3)})}
-window.addEventListener("beforeprint",function(){if(view==="tw"){tGrow();tFit()}});
-window.addEventListener("afterprint",function(){twe.querySelectorAll(".sheet").forEach(function(sh){sh.style.zoom=""})});
+window.addEventListener("beforeprint",function(){if(view==="tw"){document.body.classList.add("twprint");tGrow();tFit()}});
+window.addEventListener("afterprint",function(){document.body.classList.remove("twprint");twe.querySelectorAll(".sheet").forEach(function(sh){sh.style.zoom=""})});
 dr.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var m=b.dataset.m;if(m==="tnew")tNew();else if(m==="home")dashHome()});
 $("nvt").onclick=tList;
 function engTrash(){var b=$("engtr");if(!b){b=document.createElement("div");b.id="engtr";b.className="box";b.style.marginTop="14px";vd.appendChild(b)}

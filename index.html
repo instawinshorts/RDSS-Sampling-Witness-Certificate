@@ -419,8 +419,19 @@ h+='<div class="g4" data-grp="'+c[0]+'">';
 ROWS.forEach(function(r){var L=LISTS[c[0]+"_"+r[0]];h+='<input placeholder="'+r[1]+'" data-k="'+c[0]+r[0]+'"'+(L?' list="dl_'+c[0]+"_"+r[0]+'" autocomplete="off"':"")+">"});
 h+="</div>"});
 document.getElementById("form").innerHTML=h;dl();hist();
+// Engineer directory dropdown: selecting a name fills designation, mobile and e-mail.
+var edl=document.getElementById("dl_engineers");if(!edl){edl=document.createElement("datalist");edl.id="dl_engineers";document.getElementById("form").appendChild(edl)}
+function refreshEngineerOptions(){var rows=(XD&&XD.engRows)||[];var seen={};edl.innerHTML=rows.filter(function(e){var k=String(e.n||"").toLowerCase();if(!k||seen[k]||String(e.status||"Active").toLowerCase()!=="active")return false;seen[k]=1;return true}).map(function(e){return '<option value="'+esc(e.n)+'">'}).join("")}
+refreshEngineerOptions();window.__refreshEngineerOptions=refreshEngineerOptions;
+document.querySelectorAll('#form [data-k$="nm"]').forEach(function(el){el.setAttribute("list","dl_engineers");el.setAttribute("autocomplete","off")});
 document.querySelectorAll("#form [data-k]").forEach(function(el){var k=el.dataset.k;el.value=S[k]||(k=="dpr"?"Present":"");
-el.addEventListener("input",function(){S[k]=el.value;save();vis();render()});
+el.addEventListener("input",function(){
+ S[k]=el.value;
+ if(/^[abcd]nm$/.test(k)){var rows=(XD&&XD.engRows)||[],match=null;for(var q=0;q<rows.length;q++){if(String(rows[q].n||"").trim().toLowerCase()===el.value.trim().toLowerCase()&&String(rows[q].status||"Active").toLowerCase()==="active"){match=rows[q];break}}
+  if(match){var prefix=k.charAt(0);[[prefix+"ds",match.d],[prefix+"mb",match.m],[prefix+"em",match.e]].forEach(function(pair){var field=document.querySelector('#form [data-k="'+pair[0]+'"]');if(field){field.value=pair[1]||"";S[pair[0]]=pair[1]||""}})}
+ }
+ save();vis();render()
+});
 if(el.getAttribute("list")){el.addEventListener("focus",function(){el.dataset.p=el.value;el.value=""});el.addEventListener("blur",function(){if(!el.value)el.value=el.dataset.p||"";S[k]=el.value;save();render()})}});
 document.getElementById("hsv").onclick=saveH;
 document.getElementById("bx").onclick=async function(){if(CU!==OWNER)return;var data=JSON.stringify({app:"rdss",saved:(CU===OWNER?H.slice():H.filter(function(x){return x.o===CU})),current:S,testing:(window.__TW?window.__TW.get():[])}),fn="witness-backup-"+new Date().toISOString().slice(0,10)+".json";
@@ -638,6 +649,13 @@ function tSpans(){tg("href").textContent=tg("refno").value;tg("hdate").textConte
 function tStatus(){tg("st").textContent=TE?"Editing saved testing witness":"New testing witness (not saved yet)"}
 function tmap(d){var dt=function(v){return fd(v).replace(/-/g,".")},sp=function(p,u){var t=[];if(d[p+"a"])t.push("MEMI"+d[p+"a"]);if(d[p+"b"])t.push("MEMI"+d[p+"b"]);if(d[p+"c"])t.push("MEMI PKG-4-"+d[p+"c"]);return{uid:d[u]||"",discom:d[p+"d"]||"",tpqma:t.join(", ")}};
 return{id:RP+rn(d.ref),date:dt(d.idate),discom:d.f2,tpqma:d.f3,district:d.f4,tkc:d.f5,mfr:d.f6,store:d.f7,spec:d.f8,dispatch:(d.f9||"")+(d.f9d?" Dated : "+fd(d.f9d):""),lot:d.f10,lotsize:d.f11,distsize:d.f12,uids:d.f15,s1:sp("f18","f16"),s2:sp("f19","f17")}}
+/* TPQMA engineer dropdown (Testing Witness signature table, column 1) */
+function tEngList(){var rows=(XD.engRows&&XD.engRows.length)?XD.engRows:(XD.eng||[]),seen={},out=[];rows.forEach(function(e){var k=String(e.n||"").trim().toLowerCase();if(!k||seen[k])return;if(String(e.status||"Active").toLowerCase()!=="active")return;seen[k]=1;out.push(e)});return out}
+function tEngFind(n){n=String(n||"").trim().toLowerCase();if(!n)return null;var L=tEngList();for(var i=0;i<L.length;i++)if(String(L[i].n).trim().toLowerCase()===n)return L[i];return null}
+function tEngOpts(sel){return'<option value="">\u2014 Select TPQMA engineer \u2014</option>'+tEngList().map(function(e){return'<option value="'+esc(e.n)+'"'+(e.n===sel?" selected":"")+'>'+esc(e.n)+'</option>'}).join("")}
+function tEnsureOpt(n){var s=tg("nm1");if(!s||!n)return;for(var i=0;i<s.options.length;i++)if(s.options[i].value===n)return;var o=document.createElement("option");o.value=n;o.textContent=n;s.appendChild(o)}
+function tEngPick(n,fb){var s=tg("nm1");if(!s)return;fb=fb||{};var g=tEngFind(n)||{};if(n)tEnsureOpt(n);s.value=n||"";tg("ds1").value=n?(g.d||fb.d||""):"";tg("mb1").value=n?(g.m||fb.m||""):"";tg("em1").value=n?(g.e||fb.e||""):""}
+function tRefreshNm1(){var s=tg("nm1");if(!s)return;var cur=s.value;s.innerHTML=tEngOpts(cur);if(cur)tEnsureOpt(cur);s.value=cur}
 function tBuild(){
 var hd=function(a,b,c){return'<div class="hdr"><img class="r" alt="REC" src="'+LOGO1+'"><div class="t"><b>'+a+'</b><span>'+b+'</span><i>'+c+'</i></div><img class="m" alt="Mercados" src="'+LOGO2+'"></div>'};
 var ft=function(n){return'<div class="foot"><span>Page '+n+' of 2</span><span>Mercados Energy Markets India Pvt Ltd \u00b7 REC-TPQMA</span></div>'};
@@ -653,7 +671,7 @@ b+=tR(16,"NABL lab official confirms sample was in good condition with adequate 
 b+=tR(17,"All witnessing officials incl. NABL lab official verified intactness &amp; condition of sealed samples vs geo-tagged photographs in Sampling report on RDSS portal (Yes/No)",tYN("q17"));
 b+=tR(18,"All witnessing officials verified intactness of seals/certificates on the samples vs photographs in S.No. 16 (Yes/No)",tYN("q18"));
 b+=tR("a)","Number on Polycarbonate seal (TPQMA) is matching",tYN("q18a")+'<textarea class="cm" id="tw_c18a" rows="1" placeholder="Comment / remarks (optional)"></textarea>')+tR("b)","Number on Polycarbonate seal (DISCOM / PD) is matching",tYN("q18b")+'<textarea class="cm" id="tw_c18b" rows="1" placeholder="Comment / remarks (optional)"></textarea>')+tR("c)","Details on 'witness certificate while sampling and sealing of material' is matching",tYN("q18c")+'<textarea class="cm" id="tw_c18c" rows="1" placeholder="Comment / remarks (optional)"></textarea>')+tR("d)","Signatures on Paper seal is matching",tYN("q18d")+'<textarea class="cm" id="tw_c18d" rows="1" placeholder="Comment / remarks (optional)"></textarea>');
-var sg=function(k,d,ph){var L=[];TH.forEach(function(x){var v=(x.d&&x.d.v)||{};[2,3,4].forEach(function(i){var t=v[k+i];if(t&&t!=="Absent"&&L.indexOf(t)<0)L.push(t)})});return[1,2,3,4].map(function(i){return'<td><input id="tw_'+k+i+'" list="tw_dl_'+k+'" placeholder="'+ph+'" value="'+esc(d[i-1]||"")+'">'+(i===1?'<datalist id="tw_dl_'+k+'">'+L.map(function(t){return'<option value="'+esc(t)+'">'}).join("")+'</datalist>':"")+'</td>'}).join("")};
+var sg=function(k,d,ph){var L=[];TH.forEach(function(x){var v=(x.d&&x.d.v)||{};[2,3,4].forEach(function(i){var t=v[k+i];if(t&&t!=="Absent"&&L.indexOf(t)<0)L.push(t)})});return[1,2,3,4].map(function(i){return'<td>'+(k==="nm"&&i===1?'<select id="tw_nm1" class="engsel" aria-label="TPQMA engineer">'+tEngOpts("")+'</select>':'<input id="tw_'+k+i+'" list="tw_dl_'+k+'" placeholder="'+ph+'" value="'+esc(d[i-1]||"")+'">')+(i===1?'<datalist id="tw_dl_'+k+'">'+L.map(function(t){return'<option value="'+esc(t)+'">'}).join("")+'</datalist>':"")+'</td>'}).join("")};
 var c='<tr><th style="width:80px"></th><th>REC-TPQMA</th><th>NABL Accredited Lab</th><th>DISCOM</th><th>Turnkey Contractor</th></tr><tr><td class="n" style="width:80px">Signature</td><td class="box"></td><td class="box"></td><td class="box"></td><td class="box"></td></tr>'
 +'<tr><td class="n">Name</td>'+sg("nm",[],"Name of official")+'</tr><tr><td class="n">Designation</td>'+sg("ds",[],"Designation")+'</tr><tr><td class="n">Mobile</td>'+sg("mb",[],"Mobile no.")+'</tr><tr><td class="n">E-mail</td>'+sg("em",[],"E-mail")+'</tr>';
 var lf=[["name","Lab name"],["addr","Address"],["contact","Contact no."],["cert","NABL cert no. &amp; validity date"],["validity","Validity"]].map(function(f){return'<div><label>'+f[1]+'</label><input id="tw_l_'+f[0]+'"></div>'}).join("");
@@ -662,14 +680,14 @@ twe.innerHTML='<div class="ctl noprint"><div class="row" style="margin:0 0 10px"
 +'<details><summary>+ Add / manage labs</summary><div class="grid">'+lf+'</div><div class="row"><button data-tw="saveLab">Save lab</button><button class="s" data-tw="delLab">Delete selected lab</button></div></details>'
 +'<div class="row"><button data-tw="print">Print / Save PDF (2 pages)</button><button class="s" data-tw="reset">Re-fill from selections</button></div></div>'
 +'<div class="sheet" id="tw_p1">'+hd("Revamped Distribution Sector Scheme (RDSS)","Witnessing Certificate for Testing of Material at NABL accredited lab","(To be signed by officials of REC-TPQMA, DISCOM and Turnkey Contractor during the testing of material at NABL Accredited Lab)")+'<div class="tdl">Testing Date: <u id="tw_hdate"></u></div><div class="refln"><span>Ref: REC Inspection Call Lr No.:</span><input id="tw_refno"><span>Date :-</span><input id="tw_refdate"></div><table id="tw_t1">'+a+'</table>'+ft(1)+'</div>'
-+'<div class="sheet" id="tw_p2">'+hd("Witnessing Certificate for Testing of Material at NABL accredited lab,"Ref: <u id=\"tw_href\"></u>")+'<table id="tw_t2">'+b+'</table><div class="cert"><b>Certification:</b> First/Second sample mentioned above has been tested in the presence of the following officials: REC-TPQMA, NABL accredited lab, DISCOM and Turnkey Contractor. All the tests have been conducted for the above sample at the NABL accredited lab as per the Indian Standard <input id="tw_is" list="tw_isl" placeholder="IS standard" style="display:inline-block;width:270px;font-weight:700;border-bottom:1px solid #035fad">'+(window.__isOpts?window.__isOpts():"")+' and as per comprehensive Quality Assurance guidelines as approved by the MoP.</div><table class="sig" id="tw_t3">'+c+'</table><div class="photo"><b>Witnessing Photograph:</b> attach above \u2014 sample with unique ID clearly visible, and one geo-tagged group photograph taken with all witnessing officials along with the sample (unique ID of material and faces of officials clearly visible).</div>'+ft(2)+'</div>';
++'<div class="sheet" id="tw_p2">'+hd("Revamped Distribution Sector Scheme (RDSS)","Witnessing Certificate for Testing of Material at NABL accredited lab","Ref: <u id=\"tw_href\"></u>")+'<table id="tw_t2">'+b+'</table><div class="cert"><b>Certification:</b> First/Second sample mentioned above has been tested in the presence of the following officials: REC-TPQMA, NABL accredited lab, DISCOM and Turnkey Contractor. All the tests have been conducted for the above sample at the NABL accredited lab as per the Indian Standard <input id="tw_is" list="tw_isl" placeholder="IS standard" style="display:inline-block;width:270px;font-weight:700;border-bottom:1px solid #035fad">'+(window.__isOpts?window.__isOpts():"")+' and as per comprehensive Quality Assurance guidelines as approved by the MoP.</div><table class="sig" id="tw_t3">'+c+'</table><div class="photo"><b>Witnessing Photograph:</b> attach above \u2014 sample with unique ID clearly visible, and one geo-tagged group photograph taken with all witnessing officials along with the sample (unique ID of material and faces of officials clearly visible).</div>'+ft(2)+'</div>';
 TR=H.filter(function(x){return!x.del&&x.d&&rn(x.d.ref)}).sort(function(p,q){return(q.u||0)-(p.u||0)});
 tg("refSel").innerHTML='<option value="">\u2014 Enter manually \u2014</option>'+TR.map(function(x,i){return'<option value="'+i+'">'+esc(rn(x.d.ref)+" \u2014 "+(x.d.f4||"-")+" \u2014 Lot "+(x.d.f10||"-"))+'</option>'}).join("");
 tFillLab()}
 function tFillLab(){tg("labSel").innerHTML=TL().map(function(l,i){return'<option value="'+i+'">'+esc(l.name)+'</option>'}).join("")}
 function tApplyRef(){var x=TR[tg("refSel").value],d=x?x.d:{},r=x?tmap(d):{},e=eng(CU)||{};
 TC.forEach(function(f){tg(f[0]).value=r[f[0]]||""});tg("refno").value=r.id||"";if(tg("is"))tg("is").value=window.__isFor?window.__isFor(r.spec):"";tg("refdate").value=r.date||"";
-tg("nm1").value=d.anm||e.n||"";tg("ds1").value=d.ads||e.d||"";tg("mb1").value=d.amb||e.m||"";tg("em1").value=d.aem||e.e||"";tApplySample()}
+tEngPick(d.anm||e.n||"",{d:d.ads||e.d,m:d.amb||e.m,e:d.aem||e.e});tApplySample()}
 function tApplySample(){var x=TR[tg("refSel").value],n=tg("smpSel").value,s=x?(tmap(x.d)["s"+n]||{}):{};
 tg("uid1").value=n==="1"?(s.uid||""):"-";tg("uid2").value=n==="2"?(s.uid||""):"-";tg("sealD").value=s.discom||"";tg("sealT").value=s.tpqma||"";tSpans();tGrow()}
 function tApplyLab(){var l=TL()[tg("labSel").value];if(!l)return;tg("labAddr").value=l.name.toUpperCase()+", "+l.addr;tg("labContact").value=l.contact;tg("labCert").value=l.cert;tg("labVal").value=l.validity;tGrow()}
@@ -678,7 +696,7 @@ function tShow(){view="tw";vd.style.display="none";wrap.style.display="none";twe
 function tNew(){twLeave();leave();TE=null;tBuild();tShow();tg("refSel").value=TR.length?"0":"";tAll();tStatus();tdirty=false}
 function tOpen(x){twLeave();leave();TE=x;var d=x.d;tBuild();tShow();var i=TR.findIndex(function(r){return d.wid&&r.d.wid===d.wid});tg("refSel").value=i>-1?String(i):"";
 tg("smpSel").value=d.smp||"1";var li=TL().findIndex(function(l){return l.name===d.lab});tg("labSel").value=String(li>-1?li:0);tg("tdate").value=d.tdate||"";
-Object.keys(d.v||{}).forEach(function(k){var e=tg(k);if(e)e.value=d.v[k]});tSpans();tGrow();tStatus();tdirty=false}
+if(d.v&&d.v.nm1)tEnsureOpt(d.v.nm1);Object.keys(d.v||{}).forEach(function(k){var e=tg(k);if(e)e.value=d.v[k]});tSpans();tGrow();tStatus();tdirty=false}
 function tSave(){var v={};twe.querySelectorAll(".sheet input,.sheet textarea,.sheet select").forEach(function(e){v[e.id.slice(3)]=e.value});
 var x=TR[tg("refSel").value],l=TL()[tg("labSel").value],d={smp:tg("smpSel").value,lab:l?l.name:"",tdate:tg("tdate").value,wid:x&&x.d.wid||"",v:v},t=new Date().toLocaleString()+" | "+(v.refno||"-");
 if(TE&&TH.indexOf(TE)>-1){TE.d=d;TE.t=t;TE.u=Date.now()}else{TE={t:t,o:CU,u:Date.now(),d:d};TH.unshift(TE)}
@@ -693,8 +711,9 @@ document.getElementById("twb").onclick=function(e){var b=e.target.closest("butto
 if(a==="o")tOpen(x);else if(a==="p"){tOpen(x);setTimeout(function(){window.print()},200)}else if(a==="d"&&confirm("Delete this testing witness? This cannot be undone.")){TH.splice(i,1);tPersist();tFill();say("Deleted")}};window.scrollTo(0,0)}
 function tFill(){var q=(document.getElementById("twq").value||"").toLowerCase().trim(),O=isO(),L=tScope().sort(function(a,b){return(b.u||0)-(a.u||0)}).filter(function(x){var v=x.d.v||{};return!q||[x.o,v.refno,v.district,v.lot,v.spec,x.d.lab,x.d.tdate].join(" ").toLowerCase().indexOf(q)>-1});
 document.getElementById("twb").innerHTML=L.length?L.map(function(x,i){var v=x.d.v||{},ix=TH.indexOf(x);return"<tr><td>"+(i+1)+"</td>"+(O?"<td>"+esx(who(x))+"</td>":"")+"<td>"+esx(v.refno)+"</td><td>"+esx(v.district)+"</td><td>"+esx(v.lot)+"</td><td>"+esx(v.spec)+"</td><td>"+esx(x.d.lab)+"</td><td>"+esx(x.d.tdate)+"</td><td>Sample "+esc(x.d.smp||"1")+"</td><td>"+esc(when(x.u))+'</td><td class="ac"><button data-a="o" data-i="'+ix+'">Open</button><button class="s" data-a="p" data-i="'+ix+'">Print</button><button class="dg" data-a="d" data-i="'+ix+'">Delete</button></td></tr>'}).join(""):'<tr><td colspan="11" class="em">No testing witness yet. Use "+ New Testing Witness".</td></tr>'}
+(function(){var _r=window.__refreshEngineerOptions;window.__refreshEngineerOptions=function(){if(_r)_r.apply(this,arguments);try{tRefreshNm1()}catch(x){}}})();
 twe.addEventListener("input",function(e){tdirty=true;var t=e.target;if(t.tagName==="TEXTAREA")tGrow();if(t.id==="tw_tdate"||t.id==="tw_refno")tSpans()});
-twe.addEventListener("change",function(e){tdirty=true;var i=e.target.id;if(i==="tw_refSel")tApplyRef();else if(i==="tw_smpSel")tApplySample();else if(i==="tw_labSel")tApplyLab()});
+twe.addEventListener("change",function(e){tdirty=true;var i=e.target.id;if(i==="tw_refSel")tApplyRef();else if(i==="tw_smpSel")tApplySample();else if(i==="tw_labSel")tApplyLab();else if(i==="tw_nm1")tEngPick(e.target.value)});
 twe.addEventListener("click",function(e){var b=e.target.closest("[data-tw]");if(!b)return;var a=b.dataset.tw;
 if(a==="list")tList();else if(a==="save")tSave();else if(a==="print"){tGrow();tSave();window.print()}else if(a==="reset"){tAll();tdirty=true}
 else if(a==="saveLab"){var G=function(k){return tg("l_"+k).value.trim()};if(!G("name"))return alert("Enter lab name");TLABS.push({name:G("name"),addr:G("addr"),contact:G("contact"),cert:G("cert"),validity:G("validity")});try{localStorage.setItem("tw_labs",JSON.stringify(TLABS))}catch(x){}tFillLab();tg("labSel").value=String(TL().length-1);tApplyLab();tdirty=true}
@@ -964,7 +983,7 @@ function pull(){
     }else{
       msg="Sheet sync offline";
     }
-    if(window.__refreshUI)window.__refreshUI();
+    if(window.__refreshEngineerOptions)window.__refreshEngineerOptions();if(window.__refreshUI)window.__refreshUI();
     if(b){
       b.title=msg||"Synced "+t;
       b.innerHTML=msg?"&#9888; "+msg:"&#10003; Synced "+t;
@@ -995,7 +1014,9 @@ setInterval(pull,45000);
 #lg .er{color:#ffb4b4;font-size:12px;min-height:16px;text-align:center}#lg .er.ok{color:#9ff0c0}
 #lg .ltabs{display:flex;gap:6px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);border-radius:30px;padding:4px;margin:0 auto 12px;width:max-content}
 #lg .ltabs button{background:transparent!important;border:0!important;color:#cfcfe0!important;padding:7px 18px;border-radius:24px;font:600 12px Poppins,"Segoe UI",sans-serif;cursor:pointer}#lg .ltabs button.on{background:linear-gradient(90deg,#7c3aed,#ec4899)!important;color:#fff!important}
-@media print{#twv .sheet textarea.cm:placeholder-shown{display:none}}#twv .sheet textarea.cm{margin-top:3px;border:1px dashed #c9d1dc;font-style:italic}
+@media print{#twv .sheet textarea.cm:placeholder-shown{display:none}}
+#twv .sheet select.engsel{font-weight:400;color:#1b2430;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23555'/%3E%3C/svg%3E") no-repeat right 4px center;padding-right:16px;text-overflow:ellipsis}
+@media print{#twv .sheet select.engsel{background-image:none;padding-right:3px}}#twv .sheet textarea.cm{margin-top:3px;border:1px dashed #c9d1dc;font-style:italic}
 #lg select{color-scheme:dark}#lg option{background:#14141f!important;color:#fff!important}
 #lgp,#lgn,#lgc{background-image:none!important}#lg .eye{display:flex!important;position:absolute;right:10px;top:23px;transform:translateY(-50%);width:34px;height:34px;color:#fff!important;background:transparent!important;border:0!important;padding:0;cursor:pointer}#lg .eye:hover{background:rgba(255,255,255,.15)!important}#lg .eye .e2{display:none}#lg .eye.on .e1{display:none}#lg .eye.on .e2{display:block}
 </style>

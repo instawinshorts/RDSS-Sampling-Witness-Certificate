@@ -516,12 +516,28 @@ persist();dirty=false;status();try{sync()}catch(e){}say("Witness saved");hist()}
 function leave(){if(view==="edit"&&dirty){if(confirm("You have unsaved changes.\nPress OK to save them, or Cancel to discard them."))saveW()}dirty=false}
 function showEdit(){view="edit";vd.style.display="none";wrap.style.display="";status();setNav();render();window.scrollTo(0,0)}
 function fresh(){S={};var g=eng(CU);if(g){S.anm=g.n;S.ads=g.d;S.amb=g.m;S.aem=g.e}EDIT=null;save();build();render();dirty=false}
+/* Item 3, 13, 14 defaults */
+var ob3=build;build=function(){
+ var def={f3:"M/s Mercados Energy Markets India Pvt. Ltd.",f13:"Yes",f14:"Yes"};
+ Object.keys(def).forEach(function(k){if(!String(S[k]||"").trim())S[k]=def[k]});
+ ob3.apply(this,arguments);ynFields()};
+function ynFields(){
+ ["f13","f14"].forEach(function(k){
+  var inp=document.querySelector('#form [data-k="'+k+'"]');if(!inp||inp.type==="hidden")return;
+  var v=String(S[k]||""),m=/^(yes|no)\b\s*[-,:]?\s*(.*)$/i.exec(v),w=document.createElement("div");
+  w.style.cssText="display:flex;gap:8px;flex-wrap:wrap";
+  w.innerHTML='<select style="flex:0 0 110px;width:110px"><option></option><option>Yes</option><option>No</option></select><input type="text" placeholder="Remarks (optional)" style="flex:1;min-width:160px">';
+  var sel=w.firstChild,rem=w.lastChild;
+  sel.value=m?(m[1].toLowerCase()==="no"?"No":"Yes"):"";rem.value=m?m[2]:v;
+  inp.type="hidden";inp.value=v;inp.parentNode.insertBefore(w,inp.nextSibling);
+  var up=function(){var r=rem.value.trim();S[k]=inp.value=sel.value?sel.value+(r?" - "+r:""):r;save();render()};
+  sel.addEventListener("change",up);rem.addEventListener("input",up)})
+}
+build();render();
 /* Pending Sampling */
 (function(){
-var bar=document.createElement("button"),box=document.createElement("div");
-bar.textContent="Finalize sampling witness";
-bar.style.cssText="position:fixed;right:16px;bottom:16px;z-index:60;display:none";
-document.body.appendChild(bar);document.body.appendChild(box);
+var box=document.createElement("div");
+document.body.appendChild(box);
 var key=function(t){return String(t).replace(/[^a-z0-9]/gi,"").toLowerCase()};
 var iso=function(v){var m=/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/.exec(v);return m?m[3]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2):v};
 var MAP={f2:"Name of DISCOM",ref:"Inspection Call Lr. No.",idate:"Inspection Call Date",f3:"Name of REC-TPQMA",f4:"Name of District/Project",mcat:"Material Category",f8:"Specification of Material proposed to be tested",f11:"Lot Size in above lot number (PDI/DI issued by DISCOM)",f12:"Lot Size in above District",f9:"Dispatch Instruction Number issued by DISCOM",f9d:"Dispatch Instruction Date",f10:"Lot Number of material supplied (generated via RDSS web portal)",f6:"Name of the Manufacturer/Supplier",f5:"Name of Turnkey Contractor"};
@@ -587,7 +603,7 @@ function open_(){
  if(document.body.classList.contains("role-lab")){say("Lab login cannot create a site (sampling) witness");return}
  if(view!=="pending"){
   leave();prev=view;view="pending";
-  hidden=[].slice.call(document.body.children).filter(function(e){return e!==box&&e!==nav&&e!==bar&&e.id!=="dr"&&e.id!=="drb"&&e.id!=="toast"&&!/^(SCRIPT|STYLE|DATALIST)$/.test(e.tagName)&&getComputedStyle(e).display!=="none"}).map(function(e){var d=e.style.display;e.style.display="none";return[e,d]});
+  hidden=[].slice.call(document.body.children).filter(function(e){return e!==box&&e!==nav&&e.id!=="dr"&&e.id!=="drb"&&e.id!=="toast"&&!/^(SCRIPT|STYLE|DATALIST)$/.test(e.tagName)&&getComputedStyle(e).display!=="none"}).map(function(e){var d=e.style.display;e.style.display="none";return[e,d]});
   marks=[].slice.call(nav.querySelectorAll("a")).map(function(l){var c=l.className;l.className=l===a?"on":"";return[l,c]})
  }
  skin();box.style.display="block";window.scrollTo(0,0);draw();load()
@@ -599,15 +615,14 @@ function missing(){
  var out=[],has=function(k){return String(autoTxt(k)||S[k]||"").trim()!==""};
  F.forEach(function(f){if(!/^f1[89][a-d]$/.test(f[0])&&!has(f[0]))out.push(f[1])});
  [["f18","First Sample Seal"],["f19","Second Sample Seal"]].forEach(function(p){if(!["a","b","c","d"].some(function(c){return has(p[0]+c)}))out.push(p[1])});
- COLS.forEach(function(c){if(c[0]==="d"&&S.dpr==="Absent")return;ROWS.forEach(function(r){if(!has(c[0]+r[0]))out.push(c[1]+" "+r[1])})});
  return out
 }
 var claiming=false;
 function claim(){
  var x=EDIT,pid=S._pid,wid=S.wid;
  if(claiming||!pid||!x||!wid)return;
- claiming=true;bar.disabled=true;
- var done=function(){claiming=false;bar.disabled=false};
+ claiming=true;
+ var done=function(){claiming=false};
  fetch(SHEET_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"claimPending",pid:pid,wid:wid,engineer:CU})})
  .then(function(r){return r.json()}).then(function(j){
   done();if(!j.ok){alert(j.error);return}
@@ -625,11 +640,6 @@ window.autoFinalize=function(){
  if(m.length){say("Still pending. Fill: "+m.slice(0,3).join(", ")+(m.length>3?" and "+(m.length-3)+" more":""));return}
  claim()
 };
-bar.onclick=function(){
- if(!confirm("Finalize this witness? It will be removed from the pending list for everyone."))return;
- saveW();claim()
-};
-setInterval(function(){bar.style.display=view==="edit"&&S._pid?"block":"none"},500);
 var a=document.createElement("a");a.textContent="Pending Sampling";a.onclick=open_;nav.querySelector("nav").appendChild(a);
 }());
 

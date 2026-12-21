@@ -539,13 +539,31 @@ function open_(){
  box.style.display="block";box.innerHTML="<p>Loading…</p>";
  fetch(SHEET_URL+"?action=pending&t="+Date.now()).then(function(r){return r.json()}).then(function(j){
   if(!j.ok)throw new Error(j.error);
-  box.innerHTML="<h2>Pending sampling witness ("+j.rows.length+")</h2><button id='psx'>Close</button>";
-  box.querySelector("#psx").onclick=function(){box.style.display="none"};
-  j.rows.forEach(function(r){
-   var b=document.createElement("button"),v={};Object.keys(r).forEach(function(k){v[key(k)]=r[k]});
-   b.style.cssText="display:block;width:100%;text-align:left;margin-top:8px";
-   b.textContent=["f10","f4","f8","f6"].map(function(k){return v[key(MAP[k])]||"-"}).join("  |  ");
-   b.onclick=function(){start(r)};box.appendChild(b)})
+  var rows=j.rows.map(function(r){var v={};Object.keys(r).forEach(function(k){v[key(k)]=r[k]});return{r:r,g:function(f){return v[key(MAP[f])]||"-"}}});
+  var names=rows.map(function(x){return x.g("f2")}).filter(function(n,i,a){return a.indexOf(n)===i}).sort();
+  var el=function(tag,text,css,to){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(css)e.style.cssText=css;if(to)to.appendChild(e);return e};
+  box.innerHTML="";
+  el("h2","Pending Material for Site Sampling",null,box);
+  var tool=el("div",null,"display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px",box),sel=el("select",null,"width:auto;min-width:200px",tool);
+  el("button","Close",null,tool).onclick=function(){box.style.display="none"};
+  [""].concat(names).forEach(function(n){var c=rows.filter(function(x){return!n||x.g("f2")===n}).length;el("option",(n||"All DISCOMs")+" ("+c+")",null,sel).value=n});
+  var out=el("div",null,null,box),cell="padding:8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top";
+  var draw=function(){
+   out.innerHTML="";
+   if(!rows.length){el("p","No pending material. New rows in Pending_Sampling will appear here.",null,out);return}
+   names.filter(function(n){return!sel.value||n===sel.value}).forEach(function(n){
+    var list=rows.filter(function(x){return x.g("f2")===n});
+    el("h3",n+" ("+list.length+")",null,out);
+    var t=el("table",null,"border-collapse:collapse;width:100%;min-width:900px;background:var(--panel)",el("div",null,"overflow-x:auto",out)),head=el("tr",null,null,t);
+    ["Sr. No.","Name of DISCOM","Lot Number","Inspection Call Lr. No.","Inspection Call Date","Name of District/Project","Specification of Material",""].forEach(function(h){el("th",h,cell,head)});
+    list.forEach(function(x,i){
+     var tr=el("tr",null,null,t);
+     [i+1,n,x.g("f10"),x.g("ref"),x.g("idate"),x.g("f4"),x.g("f8")].forEach(function(c){el("td",c,cell,tr)});
+     el("button","Open",null,el("td",null,cell,tr)).onclick=function(){start(x.r)}
+    })
+   })
+  };
+  sel.onchange=draw;draw()
  }).catch(function(e){box.innerHTML="<p></p><button>Close</button>";box.firstChild.textContent="Could not load the list: "+e.message;box.lastChild.onclick=function(){box.style.display="none"}})
 }
 var send=sync;sync=function(){if(!S._pid)send()};

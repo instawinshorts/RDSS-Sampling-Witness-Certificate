@@ -431,7 +431,7 @@ document.getElementById("form").innerHTML=h;dl();hist();
 var edl=document.getElementById("dl_engineers");if(!edl){edl=document.createElement("datalist");edl.id="dl_engineers";document.getElementById("form").appendChild(edl)}
 function refreshEngineerOptions(){var rows=(XD&&XD.engRows)||[];var seen={};edl.innerHTML=rows.filter(function(e){var k=String(e.n||"").toLowerCase();if(!k||seen[k]||String(e.status||"Active").toLowerCase()!=="active")return false;seen[k]=1;return true}).map(function(e){return '<option value="'+esc(e.n)+'">'}).join("")}
 refreshEngineerOptions();window.__refreshEngineerOptions=refreshEngineerOptions;
-document.querySelectorAll('#form [data-k$="nm"]').forEach(function(el){el.setAttribute("list","dl_engineers");el.setAttribute("autocomplete","off")});
+document.querySelectorAll('#form [data-k$="nm"]').forEach(function(el){if(el.dataset.k==="anm")el.setAttribute("list","dl_engineers");el.setAttribute("autocomplete","off")});
 document.querySelectorAll("#form [data-k]").forEach(function(el){var k=el.dataset.k;el.value=S[k]||(k=="dpr"?"Present":"");
 el.addEventListener("input",function(){
  S[k]=el.value;

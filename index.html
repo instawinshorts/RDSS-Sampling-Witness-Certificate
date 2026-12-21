@@ -521,7 +521,6 @@ function fresh(){S={};var g=eng(CU);if(g){S.anm=g.n;S.ads=g.d;S.amb=g.m;S.aem=g.
 var bar=document.createElement("button"),box=document.createElement("div");
 bar.textContent="Finalize sampling witness";
 bar.style.cssText="position:fixed;right:16px;bottom:16px;z-index:60;display:none";
-box.style.cssText="position:fixed;inset:0;z-index:200;background:var(--bg);color:var(--tx);overflow:auto;padding:16px;display:none";
 document.body.appendChild(bar);document.body.appendChild(box);
 var key=function(t){return String(t).replace(/[^a-z0-9]/gi,"").toLowerCase()};
 var iso=function(v){var m=/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/.exec(v);return m?m[3]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2):v};
@@ -529,43 +528,68 @@ var MAP={f2:"Name of DISCOM",ref:"Inspection Call Lr. No.",idate:"Inspection Cal
 function start(row){
  var v={};Object.keys(row).forEach(function(k){v[key(k)]=row[k]});
  var pid=v.pendingid,old=H.filter(function(x){return x.o===CU&&!x.del&&x.d._pid===pid})[0];
- box.style.display="none";leave();
+ shut();leave();
  if(old){S=JSON.parse(JSON.stringify(old.d));EDIT=old}
  else{fresh();EDIT=null;Object.keys(MAP).forEach(function(k){var t=v[key(MAP[k])]||"";if(k==="idate"||k==="f9d")t=iso(t);if(k==="ref")t=t.replace(/^REC\/RDSS\/QAD\/TPQMA\/FMQI\//i,"");if(t)S[k]=t});S._pid=pid;var g=eng(CU);if(g&&!S.anm){S.anm=g.n;S.ads=g.d;S.amb=g.m;S.aem=g.e}}
  save();build();render();showEdit();dirty=true;say("Fill the remaining details. Save keeps a draft.")
 }
-function open_(){
- if(document.body.classList.contains("role-lab")){say("Lab login cannot create a site (sampling) witness");return}
- box.style.display="block";box.innerHTML="<p>Loading…</p>";
+function copyStyle(){
+ if(document.getElementById("pscss"))return;
+ var css="";
+ var walk=function(rules){var out="";[].forEach.call(rules,function(r){
+  if(r.media){var inner=walk(r.cssRules);if(inner)out+="@media "+r.media.mediaText+"{"+inner+"}"}
+  else if(r.cssText.indexOf("#vdash")>-1)out+=r.cssText.replace(/#vdash/g,"#vpend")});return out};
+ [].forEach.call(document.styleSheets,function(s){try{css+=walk(s.cssRules)}catch(e){}});
+ var t=document.createElement("style");t.id="pscss";t.textContent=css;document.head.appendChild(t)
+}
+var cache=null;try{cache=JSON.parse(localStorage.getItem("rdss_pend"))}catch(e){}
+function el(tag,text,to,cls){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;if(to)to.appendChild(e);return e}
+var css=document.createElement("style");
+function skin(){css.textContent=[].slice.call(document.querySelectorAll("style,link")).filter(function(s){return s!==css&&s.tagName==="STYLE"&&s.textContent.indexOf("#vdash")>-1}).map(function(s){return s.textContent.replace(/#vdash/g,"#ps")}).join("\n")+"#ps{display:none}#ps .empty{text-align:center;color:var(--mu);padding:48px 10px}@media print{#ps{display:none!important}}"}
+document.head.appendChild(css);
+box.id="ps";
+box.innerHTML='<h2 class="t">Pending Sampling Witness</h2><p class="sub"></p><div class="box"><div class="tool"><input type="search" placeholder="Search by letter no., lot no., district, DISCOM, material..."><select></select></div><div class="tw"><table><thead><tr><th>#</th><th>DISCOM</th><th>Lot No.</th><th>Inspection Call Lr. No.</th><th>Inspection Call Date</th><th>District</th><th>Material</th><th>Actions</th></tr></thead><tbody></tbody></table></div></div>';
+nav.parentNode.insertBefore(box,nav.nextSibling);
+var q=box.querySelector("input"),sel=box.querySelector("select"),body=box.querySelector("tbody"),sub=box.querySelector(".sub"),rows=null,busy=false;
+try{rows=JSON.parse(localStorage.getItem("rdss_pend"))}catch(e){}
+function get(r,f){var v={};Object.keys(r).forEach(function(k){v[key(k)]=r[k]});return v[key(MAP[f])]||"-"}
+function cell(tr,t){var td=document.createElement("td");td.textContent=t;tr.appendChild(td);return td}
+function draw(){
+ var all=rows||[],d=sel.value,s=q.value.toLowerCase(),names=all.map(function(r){return get(r,"f2")}).filter(function(n,i,a){return a.indexOf(n)===i}).sort();
+ sel.innerHTML="";[""].concat(names).forEach(function(n){var o=document.createElement("option");o.value=n;o.textContent=n||"All DISCOMs";sel.appendChild(o)});sel.value=names.indexOf(d)>-1?d:"";
+ var list=all.filter(function(r){return(!sel.value||get(r,"f2")===sel.value)&&Object.keys(MAP).map(function(f){return get(r,f)}).join(" ").toLowerCase().indexOf(s)>-1});
+ list.sort(function(a,b){return get(a,"f2").localeCompare(get(b,"f2"))});
+ body.innerHTML="";
+ list.forEach(function(r,i){
+  var tr=document.createElement("tr");[i+1,get(r,"f2"),get(r,"f10"),get(r,"ref"),get(r,"idate"),get(r,"f4"),get(r,"f8")].forEach(function(t){cell(tr,t)});
+  var b=document.createElement("button");b.textContent="Open";b.onclick=function(){start(r)};cell(tr,"").appendChild(b);body.appendChild(tr)});
+ if(!list.length){var tr=document.createElement("tr"),td=cell(tr,!rows?(busy?"Loading…":"No list loaded."):all.length?"No matching material.":"No pending material.");td.colSpan=8;td.className="empty";body.appendChild(tr)}
+}
+function load(){
+ if(busy)return;busy=true;sub.textContent=rows?"Showing the last list, checking for updates…":"Loading from Google Sheet…";draw();
  fetch(SHEET_URL+"?action=pending&t="+Date.now()).then(function(r){return r.json()}).then(function(j){
   if(!j.ok)throw new Error(j.error);
-  var rows=j.rows.map(function(r){var v={};Object.keys(r).forEach(function(k){v[key(k)]=r[k]});return{r:r,g:function(f){return v[key(MAP[f])]||"-"}}});
-  var names=rows.map(function(x){return x.g("f2")}).filter(function(n,i,a){return a.indexOf(n)===i}).sort();
-  var el=function(tag,text,css,to){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(css)e.style.cssText=css;if(to)to.appendChild(e);return e};
-  box.innerHTML="";
-  el("h2","Pending Material for Site Sampling",null,box);
-  var tool=el("div",null,"display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px",box),sel=el("select",null,"width:auto;min-width:200px",tool);
-  el("button","Close",null,tool).onclick=function(){box.style.display="none"};
-  [""].concat(names).forEach(function(n){var c=rows.filter(function(x){return!n||x.g("f2")===n}).length;el("option",(n||"All DISCOMs")+" ("+c+")",null,sel).value=n});
-  var out=el("div",null,null,box),cell="padding:8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top";
-  var draw=function(){
-   out.innerHTML="";
-   if(!rows.length){el("p","No pending material. New rows in Pending_Sampling will appear here.",null,out);return}
-   names.filter(function(n){return!sel.value||n===sel.value}).forEach(function(n){
-    var list=rows.filter(function(x){return x.g("f2")===n});
-    el("h3",n+" ("+list.length+")",null,out);
-    var t=el("table",null,"border-collapse:collapse;width:100%;min-width:900px;background:var(--panel)",el("div",null,"overflow-x:auto",out)),head=el("tr",null,null,t);
-    ["Sr. No.","Name of DISCOM","Lot Number","Inspection Call Lr. No.","Inspection Call Date","Name of District/Project","Specification of Material",""].forEach(function(h){el("th",h,cell,head)});
-    list.forEach(function(x,i){
-     var tr=el("tr",null,null,t);
-     [i+1,n,x.g("f10"),x.g("ref"),x.g("idate"),x.g("f4"),x.g("f8")].forEach(function(c){el("td",c,cell,tr)});
-     el("button","Open",null,el("td",null,cell,tr)).onclick=function(){start(x.r)}
-    })
-   })
-  };
-  sel.onchange=draw;draw()
- }).catch(function(e){box.innerHTML="<p></p><button>Close</button>";box.firstChild.textContent="Could not load the list: "+e.message;box.lastChild.onclick=function(){box.style.display="none"}})
+  rows=j.rows;try{localStorage.setItem("rdss_pend",JSON.stringify(rows))}catch(e){}
+  busy=false;sub.textContent=rows.length+" pending";draw()
+ }).catch(function(e){busy=false;sub.textContent="Could not update the list: "+e.message;draw()})
 }
+ var prev="",hidden=[],marks=[];
+function shut(){
+ if(view!=="pending")return;
+ box.style.display="none";hidden.forEach(function(x){x[0].style.display=x[1]});marks.forEach(function(x){x[0].className=x[1]});view=prev
+}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#nav a,#nav .br,#dr button");if(t&&t!==a)shut()},true);
+function open_(){
+ if(document.body.classList.contains("role-lab")){say("Lab login cannot create a site (sampling) witness");return}
+ if(view!=="pending"){
+  leave();prev=view;view="pending";
+  hidden=[].slice.call(document.body.children).filter(function(e){return e!==box&&e!==nav&&e!==bar&&e.id!=="dr"&&e.id!=="drb"&&e.id!=="toast"&&!/^(SCRIPT|STYLE|DATALIST)$/.test(e.tagName)&&getComputedStyle(e).display!=="none"}).map(function(e){var d=e.style.display;e.style.display="none";return[e,d]});
+  marks=[].slice.call(nav.querySelectorAll("a")).map(function(l){var c=l.className;l.className=l===a?"on":"";return[l,c]})
+ }
+ skin();box.style.display="block";window.scrollTo(0,0);draw();load()
+}
+q.oninput=draw;sel.onchange=draw;
+load();
 var send=sync;sync=function(){if(!S._pid)send()};
 bar.onclick=function(){
  if(!confirm("Finalize this witness? It will be removed from the pending list for everyone."))return;

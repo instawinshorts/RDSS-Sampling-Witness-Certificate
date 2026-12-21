@@ -516,9 +516,54 @@ persist();dirty=false;status();try{sync()}catch(e){}say("Witness saved");hist()}
 function leave(){if(view==="edit"&&dirty){if(confirm("You have unsaved changes.\nPress OK to save them, or Cancel to discard them."))saveW()}dirty=false}
 function showEdit(){view="edit";vd.style.display="none";wrap.style.display="";status();setNav();render();window.scrollTo(0,0)}
 function fresh(){S={};var g=eng(CU);if(g){S.anm=g.n;S.ads=g.d;S.amb=g.m;S.aem=g.e}EDIT=null;save();build();render();dirty=false}
+/* Pending Sampling */
+(function(){
+var bar=document.createElement("button"),box=document.createElement("div");
+bar.textContent="Finalize sampling witness";
+bar.style.cssText="position:fixed;right:16px;bottom:16px;z-index:60;display:none";
+box.style.cssText="position:fixed;inset:0;z-index:200;background:var(--bg);color:var(--tx);overflow:auto;padding:16px;display:none";
+document.body.appendChild(bar);document.body.appendChild(box);
+var key=function(t){return String(t).replace(/[^a-z0-9]/gi,"").toLowerCase()};
+var iso=function(v){var m=/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/.exec(v);return m?m[3]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2):v};
+var MAP={f2:"Name of DISCOM",ref:"Inspection Call Lr. No.",idate:"Inspection Call Date",f3:"Name of REC-TPQMA",f4:"Name of District/Project",mcat:"Material Category",f8:"Specification of Material proposed to be tested",f11:"Lot Size in above lot number (PDI/DI issued by DISCOM)",f12:"Lot Size in above District",f9:"Dispatch Instruction Number issued by DISCOM",f9d:"Dispatch Instruction Date",f10:"Lot Number of material supplied (generated via RDSS web portal)",f6:"Name of the Manufacturer/Supplier",f5:"Name of Turnkey Contractor"};
+function start(row){
+ var v={};Object.keys(row).forEach(function(k){v[key(k)]=row[k]});
+ var pid=v.pendingid,old=H.filter(function(x){return x.o===CU&&!x.del&&x.d._pid===pid})[0];
+ box.style.display="none";leave();
+ if(old){S=JSON.parse(JSON.stringify(old.d));EDIT=old}
+ else{fresh();EDIT=null;Object.keys(MAP).forEach(function(k){var t=v[key(MAP[k])]||"";if(k==="idate"||k==="f9d")t=iso(t);if(k==="ref")t=t.replace(/^REC\/RDSS\/QAD\/TPQMA\/FMQI\//i,"");if(t)S[k]=t});S._pid=pid;var g=eng(CU);if(g&&!S.anm){S.anm=g.n;S.ads=g.d;S.amb=g.m;S.aem=g.e}}
+ save();build();render();showEdit();dirty=true;say("Fill the remaining details. Save keeps a draft.")
+}
+function open_(){
+ if(document.body.classList.contains("role-lab")){say("Lab login cannot create a site (sampling) witness");return}
+ box.style.display="block";box.innerHTML="<p>Loading…</p>";
+ fetch(SHEET_URL+"?action=pending&t="+Date.now()).then(function(r){return r.json()}).then(function(j){
+  if(!j.ok)throw new Error(j.error);
+  box.innerHTML="<h2>Pending sampling witness ("+j.rows.length+")</h2><button id='psx'>Close</button>";
+  box.querySelector("#psx").onclick=function(){box.style.display="none"};
+  j.rows.forEach(function(r){
+   var b=document.createElement("button"),v={};Object.keys(r).forEach(function(k){v[key(k)]=r[k]});
+   b.style.cssText="display:block;width:100%;text-align:left;margin-top:8px";
+   b.textContent=["f10","f4","f8","f6"].map(function(k){return v[key(MAP[k])]||"-"}).join("  |  ");
+   b.onclick=function(){start(r)};box.appendChild(b)})
+ }).catch(function(e){box.innerHTML="<p></p><button>Close</button>";box.firstChild.textContent="Could not load the list: "+e.message;box.lastChild.onclick=function(){box.style.display="none"}})
+}
+var send=sync;sync=function(){if(!S._pid)send()};
+bar.onclick=function(){
+ if(!confirm("Finalize this witness? It will be removed from the pending list for everyone."))return;
+ if(!S.wid)S.wid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ bar.disabled=true;
+ fetch(SHEET_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"claimPending",pid:S._pid,wid:S.wid,engineer:CU})})
+ .then(function(r){return r.json()}).then(function(j){bar.disabled=false;if(!j.ok){alert(j.error);return}delete S._pid;save();saveW();say("Witness finalized")})
+ .catch(function(){bar.disabled=false;alert("Not finalized. Check the internet connection and try again.")})
+};
+setInterval(function(){bar.style.display=view==="edit"&&S._pid?"block":"none"},500);
+var a=document.createElement("a");a.textContent="Pending Sampling";a.onclick=open_;nav.querySelector("nav").appendChild(a);
+}());
+
 function newW(){if(document.body.classList.contains("role-lab")){say("Lab login cannot create a site (sampling) witness");return}leave();fresh();showEdit()}
 function openW(x){leave();S=JSON.parse(JSON.stringify(x.d));EDIT=x;save();build();render();dirty=false;showEdit()}
-function useRef(x){if(document.body.classList.contains("role-lab")){say("Lab login cannot create a site (sampling) witness");return}leave();S=JSON.parse(JSON.stringify(x.d));delete S.wid;var g=eng(CU);if(g&&!S.anm){S.anm=g.n;S.ads=g.d;S.amb=g.m;S.aem=g.e}EDIT=null;save();build();render();showEdit();dirty=true;say("Copied from previous witness. Change the details and save.")}
+function useRef(x){if(document.body.classList.contains("role-lab")){say("Lab login cannot create a site (sampling) witness");return}leave();S=JSON.parse(JSON.stringify(x.d));delete S.wid;delete S._pid;var g=eng(CU);if(g&&!S.anm){S.anm=g.n;S.ads=g.d;S.amb=g.m;S.aem=g.e}EDIT=null;save();build();render();showEdit();dirty=true;say("Copied from previous witness. Change the details and save.")}
 function refList(){var seen={},o=[];scope().filter(function(x){return!x.del}).sort(function(a,b){return(b.u||0)-(a.u||0)}).forEach(function(x){var d=x.d||{},l=(rn(d.ref)||"-")+" | Lot "+(d.f10||"-")+" | "+(d.f4||"-")+(d.f8?" | "+d.f8:"");if(seen[l]){seen[l]++;l+=" #"+seen[l]}else seen[l]=1;o.push({l:l,x:x})});return o}
 function addRef(){var o=$("refbox");if(o)o.remove();var hs=$("form").querySelectorAll("h2"),h=null;for(var i=0;i<hs.length;i++)if(hs[i].textContent==="Header"){h=hs[i];break}if(!h)return;
 var b=document.createElement("div");b.id="refbox";b.innerHTML='<h2>Use previous witness as reference</h2><input id="rfq" type="text" list="rfl2" placeholder="Search call letter no., lot no., district..." autocomplete="off"><div class="btns"><button class="s" id="rfb">Create new from this</button></div>';
